@@ -1,0 +1,21 @@
+---
+import Churchify from "../layouts/Churchify.astro";
+Astro.response.status = 404;
+---
+
+<Churchify title="Page not found" robots="noindex, follow">
+	<div class="frame page-hero">
+		<div>
+			<h1>Page not found</h1>
+			<p class="lead">The page may have moved or been removed.</p>
+			<div class="button-row">
+				<a class="button button-gold" href="/">
+					Back to Churchify <span aria-hidden="true">↗</span>
+				</a>
+				<a class="text-link" href="/parishes/">
+					Browse the parish showcase <span aria-hidden="true">↗</span>
+				</a>
+			</div>
+		</div>
+	</div>
+</Churchify>

@@ -1,0 +1,142 @@
+---
+import { getEditMeta, getEmDashEntry } from "emdash";
+import { Image, PortableText } from "emdash/ui";
+import Churchify from "../layouts/Churchify.astro";
+import ChurchifyBlocks from "../components/ChurchifyBlocks.astro";
+import { contentSeo, defaultEmail, safeHref, siteOrigin } from "../utils/site";
+import { seedText } from "../utils/parish-copy";
+
+const { entry: home, error, cacheHint } = await getEmDashEntry("pages", "home");
+if (error) throw error;
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const blocks = home?.data.layout ?? [];
+const pricing = blocks.find((block) => block._type === "churchify_pricing");
+const remainingBlocks = blocks.filter((block) => block !== pricing);
+// Put practical details first for sites still using the original starter order.
+const originalOrder = "showcase,features,quote,steps,pricing,faq";
+if (pricing?._key === "pricing" && blocks.map((block) => block._key).join(",") === originalOrder) {
+	const [examples, features, quote, steps, faq] = remainingBlocks;
+	remainingBlocks.splice(0, remainingBlocks.length, features, steps, examples, quote, faq);
+}
+const defaultTitle = "Churchify | Catholic Parish Websites in Ireland";
+const seo = home ? contentSeo(home, "pages", defaultTitle) : null;
+const cover = home?.data.image;
+const captionHref = safeHref(home?.data.caption_url);
+const showContent = home?.data.content && (home.data.content.length || getEditMeta(home.data.content));
+const organization = {
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "Organization",
+			"@id": `${siteOrigin}/#organization`,
+			name: "Churchify",
+			url: `${siteOrigin}/`,
+			email: defaultEmail,
+			areaServed: { "@type": "Country", name: "Ireland" },
+		},
+		{
+			"@type": "Service",
+			"@id": `${siteOrigin}/#service`,
+			name: "Managed Catholic parish websites",
+			serviceType: "Parish website design, hosting and management",
+			provider: { "@id": `${siteOrigin}/#organization` },
+			areaServed: { "@type": "Country", name: "Ireland" },
+		},
+	],
+};
+---
+
+<Churchify
+	title={seo?.title ?? defaultTitle}
+	pageTitle={seo?.ogTitle}
+	description={seo?.description}
+	image={seo?.ogImage}
+	canonical={seo?.canonical}
+	robots={home ? seo?.robots : "noindex"}
+	content={home ? { collection: "pages", id: home.data.id, slug: home.id } : undefined}
+	jsonLd={organization}
+>
+	<section class="frame home-hero" {...home?.edit}>
+		<div class="home-hero-copy">
+			<p class="eyebrow" {...home?.edit.eyebrow}>
+				{seedText(
+					home?.data.eyebrow,
+					"Managed Catholic parish websites · Ireland",
+					"For Catholic parishes in Ireland",
+				)}
+			</p>
+			<h1>
+				<span {...home?.edit.title}>
+					{seedText(home?.data.title, "Parish websites", "A website for your parish")}
+				</span>
+				{home?.data.title_emphasis && home.data.title_emphasis !== "people can rely on." && (
+					<span class="home-heading-second" {...home.edit.title_emphasis}>
+						{" "}
+						{home.data.title_emphasis}
+					</span>
+				)}
+			</h1>
+			<p class="home-lead" {...home?.edit.excerpt}>
+				{seedText(
+					home?.data.excerpt,
+					"We design, build and look after Catholic parish websites across Ireland, with Mass times, bulletins, donations and livestreams all in one place.",
+					"We build and look after your parish website. People can find Mass times, the weekly bulletin and parish notices in one place.",
+				)}
+			</p>
+			<div class="button-row">
+				<a class="button" href="/contact/">
+					<span {...home?.edit.primary_label}>
+						{seedText(
+							home?.data.primary_label,
+							"Start your parish site",
+							"Talk to us about your parish",
+						)}
+					</span>
+				</a>
+				<a class="button button-outline" href="/parishes/">
+					<span {...home?.edit.secondary_label}>
+						{seedText(home?.data.secondary_label, "Explore the showcase", "See parish websites")}
+					</span>
+				</a>
+			</div>
+		</div>
+		{(pricing || cover) && (
+			<div class="home-hero-aside">
+				{pricing && (
+					<div {...home?.edit.layout}>
+						<ChurchifyBlocks value={[pricing]} />
+					</div>
+				)}
+				{cover && (
+					<figure class="home-hero-figure">
+						<div class="home-hero-image" {...home?.edit.image}>
+							<Image image={cover} sizes="(min-width: 900px) 420px, 100vw" />
+						</div>
+						{home?.data.caption && (
+							<figcaption>
+								{captionHref ? (
+									<a href={captionHref} {...home.edit.caption}>
+										{home.data.caption}
+									</a>
+								) : (
+									<span {...home.edit.caption}>{home.data.caption}</span>
+								)}
+							</figcaption>
+						)}
+					</figure>
+				)}
+			</div>
+		)}
+	</section>
+	{home && (
+		<div class="home-layout" {...home.edit.layout}>
+			<ChurchifyBlocks value={remainingBlocks} />
+		</div>
+	)}
+	{showContent && (
+		<div class="frame section rich-text" {...home?.edit.content}>
+			<PortableText value={home?.data.content} />
+		</div>
+	)}
+</Churchify>

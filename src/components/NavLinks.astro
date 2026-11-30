@@ -1,0 +1,23 @@
+---
+interface Props {
+	items: ReadonlyArray<{ label: string; url: string; target?: string | null }>;
+	currentPath?: string;
+}
+
+const { items, currentPath } = Astro.props;
+---
+
+<ul>
+	{items.map(({ label, url, target }) => (
+		<li>
+			<a
+				href={url}
+				target={target}
+				rel={target === "_blank" ? "noopener noreferrer" : undefined}
+				aria-current={url === currentPath ? "page" : undefined}
+			>
+				{label}
+			</a>
+		</li>
+	))}
+</ul>

@@ -1,0 +1,148 @@
+---
+import { getEditMeta, type ContentEntry, type MediaValue, type PortableTextBlock } from "emdash";
+import { Image, PortableText } from "emdash/ui";
+import Churchify from "../../layouts/Churchify.astro";
+import { contentSeo, entryPath, safeHref, siteOrigin } from "../../utils/site";
+
+interface Props {
+	collection: "features" | "parishes";
+	entry: ContentEntry<{
+		id: string;
+		title: string;
+		eyebrow?: string | null;
+		excerpt?: string | null;
+		image?: MediaValue | null;
+		screenshot?: MediaValue | null;
+		content?: PortableTextBlock[] | null;
+		website?: string | null;
+		location?: string | null;
+		example?: string | null;
+		quote?: string | null;
+		quote_name?: string | null;
+	}>;
+}
+const { entry, collection } = Astro.props;
+const { data, edit } = entry;
+const parish = collection === "parishes";
+const seo = contentSeo(
+	entry,
+	collection,
+	parish ? `${data.title} Website Case Study` : `${data.title} for Parish Websites`,
+	data.screenshot,
+);
+const website = safeHref(data.website);
+const example = safeHref(data.example);
+const breadcrumbs = [
+	{ label: "Home", href: "/" },
+	{ label: parish ? "Showcase" : "Features", href: `/${collection}/` },
+	{ label: data.title, href: entryPath(collection, entry.id) },
+];
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@type": "BreadcrumbList",
+	itemListElement: breadcrumbs.map((crumb, index) => ({
+		"@type": "ListItem",
+		position: index + 1,
+		name: crumb.label,
+		item: new URL(crumb.href, siteOrigin).href,
+	})),
+};
+const showContent = data.content && (data.content.length || getEditMeta(data.content));
+---
+
+<Churchify
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	image={seo.ogImage}
+	canonical={seo.canonical}
+	robots={seo.robots}
+	{breadcrumbs}
+	{jsonLd}
+	content={{ collection, id: data.id, slug: entry.id }}
+>
+	<article {...edit}>
+		<header class="frame page-hero detail-hero">
+			<div>
+				{data.eyebrow && (
+					<p class="eyebrow accent-label" {...edit.eyebrow}>
+						{data.eyebrow}
+					</p>
+				)}
+				<h1 {...edit.title}>{data.title}</h1>
+				{data.excerpt && (
+					<p class="lead" {...edit.excerpt}>
+						{data.excerpt}
+					</p>
+				)}
+				{data.location && (
+					<p class="eyebrow detail-location" {...edit.location}>
+						{data.location}
+					</p>
+				)}
+				<div class="button-row">
+					{website && (
+						<a class="button button-gold" href={website} {...edit.website}>
+							Visit live website <span aria-hidden="true">↗</span>
+						</a>
+					)}
+					{example && (
+						<a class="button button-gold" href={example} {...edit.example}>
+							See a parish example <span aria-hidden="true">↗</span>
+						</a>
+					)}
+					{!parish && (
+						<a class="text-link" href="/pricing/">
+							See pricing <span aria-hidden="true">↗</span>
+						</a>
+					)}
+				</div>
+			</div>
+			{data.image && (
+				<figure class:list={["page-hero-image", !parish && "feature-screenshot"]} {...edit.image}>
+					<Image image={data.image} priority />
+				</figure>
+			)}
+		</header>
+		{showContent && (
+			<div class="frame section rich-text" {...edit.content}>
+				<PortableText value={data.content} />
+			</div>
+		)}
+		{data.screenshot && (
+			<figure class="frame section case-screenshot" {...edit.screenshot}>
+				<Image image={data.screenshot} />
+				<figcaption>
+					{data.title} website
+					{website && (
+						<>
+							{" "}
+							·{" "}
+							<a class="text-link" href={website}>
+								Visit live site <span aria-hidden="true">↗</span>
+							</a>
+						</>
+					)}
+				</figcaption>
+			</figure>
+		)}
+		{data.quote && (
+			<div class="frame section">
+				<figure class="parish-quote">
+					<div class="quote-mark" aria-hidden="true">
+						“
+					</div>
+					<blockquote>
+						<p {...edit.quote}>{data.quote}</p>
+					</blockquote>
+					{data.quote_name && <figcaption {...edit.quote_name}>{data.quote_name}</figcaption>}
+				</figure>
+			</div>
+		)}
+		<div class="frame section back-link">
+			<a class="text-link" href={`/${collection}/`}>
+				<span aria-hidden="true">←</span> {parish ? "Back to the showcase" : "View all features"}
+			</a>
+		</div>
+	</article>
+</Churchify>

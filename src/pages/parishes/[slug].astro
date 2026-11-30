@@ -1,0 +1,13 @@
+---
+import { decodeSlug, getEmDashEntry } from "emdash";
+import Detail from "../../components/churchify/Detail.astro";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug || slug.includes(".")) return Astro.rewrite("/404");
+const { entry, cacheHint, error } = await getEmDashEntry("parishes", slug);
+if (error) throw error;
+if (!entry) return Astro.rewrite("/404");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+---
+
+<Detail collection="parishes" {entry} />

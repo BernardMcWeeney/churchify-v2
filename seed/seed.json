@@ -1,0 +1,4107 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "Churchify",
+		"description": "Managed websites for Catholic parishes across Ireland.",
+		"author": "Churchify"
+	},
+	"settings": {
+		"title": "Churchify",
+		"tagline": "Dependable, fully managed websites for Catholic parishes across Ireland.",
+		"seo": {
+			"titleSeparator": "|"
+		}
+	},
+	"collections": [
+		{
+			"slug": "pages",
+			"label": "Pages",
+			"labelSingular": "Page",
+			"urlPattern": "/{slug}/",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Heading",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "eyebrow",
+					"label": "Label above heading",
+					"type": "string"
+				},
+				{
+					"slug": "excerpt",
+					"label": "Introduction and meta description fallback",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "image",
+					"label": "Cover image",
+					"type": "image"
+				},
+				{
+					"slug": "content",
+					"label": "Page content",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "title_emphasis",
+					"label": "Italic line in homepage heading",
+					"type": "string"
+				},
+				{
+					"slug": "caption",
+					"label": "Image caption",
+					"type": "string"
+				},
+				{
+					"slug": "caption_url",
+					"label": "Image caption link",
+					"type": "string"
+				},
+				{
+					"slug": "primary_label",
+					"label": "Primary button label",
+					"type": "string"
+				},
+				{
+					"slug": "secondary_label",
+					"label": "Secondary button label",
+					"type": "string"
+				},
+				{
+					"slug": "setup_price",
+					"label": "One-off setup price in euro",
+					"type": "number",
+					"validation": {
+						"min": 0
+					}
+				},
+				{
+					"slug": "annual_price",
+					"label": "Annual price in euro",
+					"type": "number",
+					"validation": {
+						"min": 0
+					}
+				},
+				{
+					"slug": "email",
+					"label": "Contact email",
+					"type": "string"
+				},
+				{
+					"slug": "location",
+					"label": "Location",
+					"type": "string"
+				},
+				{
+					"slug": "office_hours",
+					"label": "Office hours",
+					"type": "string"
+				},
+				{
+					"slug": "layout",
+					"label": "Page sections",
+					"type": "blocks",
+					"validation": {
+						"allowedTypes": [
+							"churchify_showcase",
+							"churchify_features",
+							"churchify_pricing",
+							"churchify_quote",
+							"churchify_steps",
+							"churchify_faq"
+						]
+					}
+				}
+			]
+		},
+		{
+			"slug": "parishes",
+			"label": "Parishes",
+			"labelSingular": "Parish",
+			"urlPattern": "/parishes/{slug}/",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Heading",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "eyebrow",
+					"label": "Label above heading",
+					"type": "string"
+				},
+				{
+					"slug": "excerpt",
+					"label": "Introduction and meta description fallback",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "image",
+					"label": "Cover image",
+					"type": "image"
+				},
+				{
+					"slug": "content",
+					"label": "Page content",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "location",
+					"label": "County",
+					"type": "string"
+				},
+				{
+					"slug": "website",
+					"label": "Live parish website",
+					"type": "url"
+				},
+				{
+					"slug": "screenshot",
+					"label": "Website screenshot",
+					"type": "image"
+				},
+				{
+					"slug": "sort_order",
+					"label": "Display order",
+					"type": "number"
+				},
+				{
+					"slug": "quote",
+					"label": "Testimonial",
+					"type": "text"
+				},
+				{
+					"slug": "quote_name",
+					"label": "Testimonial attribution",
+					"type": "string"
+				}
+			]
+		},
+		{
+			"slug": "features",
+			"label": "Features",
+			"labelSingular": "Feature",
+			"urlPattern": "/features/{slug}/",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Heading",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "eyebrow",
+					"label": "Label above heading",
+					"type": "string"
+				},
+				{
+					"slug": "excerpt",
+					"label": "Introduction and meta description fallback",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "image",
+					"label": "Cover image",
+					"type": "image"
+				},
+				{
+					"slug": "content",
+					"label": "Page content",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "example",
+					"label": "Parish example link",
+					"type": "string"
+				},
+				{
+					"slug": "sort_order",
+					"label": "Display order",
+					"type": "number"
+				}
+			]
+		}
+	],
+	"blockTypes": [
+		{
+			"slug": "churchify_showcase",
+			"label": "Parish showcase",
+			"category": "Churchify",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "heading",
+							"label": "Heading",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "intro",
+							"label": "Introduction",
+							"type": "text"
+						},
+						{
+							"slug": "limit",
+							"label": "Number of parishes",
+							"type": "number"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "churchify_features",
+			"label": "Feature index",
+			"category": "Churchify",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "heading",
+							"label": "Heading",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "intro",
+							"label": "Introduction",
+							"type": "text"
+						},
+						{
+							"slug": "limit",
+							"label": "Number of features",
+							"type": "number"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "churchify_pricing",
+			"label": "Pricing summary",
+			"category": "Churchify",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "heading",
+							"label": "Heading",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "intro",
+							"label": "Introduction",
+							"type": "text"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "churchify_quote",
+			"label": "Parish testimonial",
+			"category": "Churchify",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "quote",
+							"label": "Quote",
+							"type": "text",
+							"required": true
+						},
+						{
+							"slug": "name",
+							"label": "Name",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "role",
+							"label": "Role or parish",
+							"type": "string"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "churchify_steps",
+			"label": "Launch steps",
+			"category": "Churchify",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "heading",
+							"label": "Heading",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "items",
+							"label": "Items",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 1,
+								"maxItems": 12,
+								"subFields": [
+									{
+										"slug": "title",
+										"label": "Title",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "text",
+										"label": "Text",
+										"type": "text",
+										"required": true
+									}
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "churchify_faq",
+			"label": "Questions and answers",
+			"category": "Churchify",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "heading",
+							"label": "Heading",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "items",
+							"label": "Items",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 1,
+								"maxItems": 12,
+								"subFields": [
+									{
+										"slug": "title",
+										"label": "Title",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "text",
+										"label": "Text",
+										"type": "text",
+										"required": true
+									}
+								]
+							}
+						}
+					]
+				}
+			]
+		}
+	],
+	"menus": [
+		{
+			"name": "primary",
+			"label": "Main navigation",
+			"items": [
+				{
+					"type": "custom",
+					"label": "What’s included",
+					"url": "/features/"
+				},
+				{
+					"type": "custom",
+					"label": "Examples",
+					"url": "/parishes/"
+				},
+				{
+					"type": "custom",
+					"label": "Pricing",
+					"url": "/pricing/"
+				},
+				{
+					"type": "custom",
+					"label": "About",
+					"url": "/about/"
+				},
+				{
+					"type": "custom",
+					"label": "Contact",
+					"url": "/contact/"
+				}
+			]
+		},
+		{
+			"name": "footer",
+			"label": "Let’s talk about your parish website.",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Talk to us",
+					"url": "/contact/"
+				}
+			]
+		}
+	],
+	"content": {
+		"pages": [
+			{
+				"id": "home",
+				"slug": "home",
+				"status": "published",
+				"data": {
+					"title": "A website for your parish",
+					"eyebrow": "For Catholic parishes in Ireland",
+					"excerpt": "We build and look after your parish website. People can find Mass times, the weekly bulletin and parish notices in one place.",
+					"image": {
+						"id": "seed:/parishes/duleek-aerial.webp",
+						"src": "/parishes/duleek-aerial.webp",
+						"provider": "external",
+						"alt": "Aerial view of the parish church and village of Duleek in County Meath",
+						"width": 1024,
+						"height": 682
+					},
+					"caption": "Duleek & Bellewstown Parish, Co. Meath",
+					"caption_url": "/parishes/duleek-bellewstown-parish/",
+					"primary_label": "Talk to us about your parish",
+					"secondary_label": "See parish websites",
+					"layout": [
+						{
+							"_key": "features",
+							"_type": "churchify_features",
+							"_version": 1,
+							"heading": "What your parish gets",
+							"intro": "Help people find the information they need during the week. We take care of the website behind it.",
+							"limit": 6
+						},
+						{
+							"_key": "steps",
+							"_type": "churchify_steps",
+							"_version": 1,
+							"heading": "How it works",
+							"items": [
+								{
+									"title": "We talk",
+									"text": "Tell us about your parish, your current website and what people need to find most."
+								},
+								{
+									"title": "We build",
+									"text": "We design the site, organise your content and set up the tools your parish will use each week."
+								},
+								{
+									"title": "You go live",
+									"text": "We train your team and take care of hosting, updates and support after launch."
+								}
+							]
+						},
+						{
+							"_key": "showcase",
+							"_type": "churchify_showcase",
+							"_version": 1,
+							"heading": "See parish websites in use",
+							"intro": "See how Catholic parishes in Meath and Louth share Mass times, news and everyday parish life online.",
+							"limit": 3
+						},
+						{
+							"_key": "quote",
+							"_type": "churchify_quote",
+							"_version": 1,
+							"quote": "Bernard provides a professional service and has been a huge support since the installation of the parish website. Many parishioners have complimented the website design and how easy the website is to use.",
+							"name": "Fr. Mark English",
+							"role": "Donore & Rossnaree Parish"
+						},
+						{
+							"_key": "pricing",
+							"_type": "churchify_pricing",
+							"_version": 1,
+							"heading": "What does it cost?"
+						},
+						{
+							"_key": "faq",
+							"_type": "churchify_faq",
+							"_version": 1,
+							"heading": "Common questions",
+							"items": [
+								{
+									"title": "Can you move our existing parish website?",
+									"text": "Yes. We review the pages, bulletins and other material you already have, then agree what to bring across and what to update before launch."
+								},
+								{
+									"title": "Can the parish office make updates?",
+									"text": "Yes. Your team can update notices, bulletins and key information. Training is included, and Churchify is available for ongoing support."
+								},
+								{
+									"title": "Can we keep our livestream provider?",
+									"text": "Yes. We can bring an existing embeddable livestream into the site, including YouTube, Facebook, ChurchServices.tv and Church TV."
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "about",
+				"slug": "about",
+				"status": "published",
+				"data": {
+					"title": "About Churchify",
+					"eyebrow": "About Churchify",
+					"excerpt": "One product. One audience. One promise. We build dependable parish websites.",
+					"content": [
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Built for parishes, from the ground up.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Churchify started with a simple observation: parishes across Ireland needed a clear and dependable online presence, but the options were either too generic, too expensive, or too complicated.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Generic website builders don't understand Mass times, sacrament pages or parish bulletins. And hiring a web agency means ongoing costs with no guarantee they'll understand parish life.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "So we built something different — a complete parish website platform that combines thoughtful design with the specific features parishes actually need.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "One product. One price. Fully managed. No technical stress.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Give every parish a clear, living website so they can focus on ministry, not technology.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "We believe every parish, regardless of size or budget, deserves a professional online presence. Churchify exists to make that simple, affordable and stress-free.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "We build and manage high-quality parish websites so parishes can focus on ministry, not technology.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Values that shape every parish site.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "h3",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Parish-first",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Every decision starts with one question: does this serve parishes better? We build for how parishes actually work.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "h3",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Honest & transparent",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Clear pricing, no hidden fees, straightforward communication. We earn trust through transparency and reliability.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "h3",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Long-term partnership",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "We're not here for a one-off project. Churchify is a managed service designed for years of reliable parish support.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						}
+					],
+					"image": {
+						"id": "seed:/parishes/duleek-aerial.webp",
+						"src": "/parishes/duleek-aerial.webp",
+						"provider": "external",
+						"alt": "Aerial view of Duleek parish church in County Meath",
+						"width": 1024,
+						"height": 682
+					}
+				}
+			},
+			{
+				"id": "contact",
+				"slug": "contact",
+				"status": "published",
+				"data": {
+					"title": "Talk to us about your parish",
+					"eyebrow": "Contact",
+					"excerpt": "Tell us your parish name and what you need. If you’d prefer a phone call, include your number.",
+					"email": "info@churchify.ie",
+					"location": "County Meath, Ireland",
+					"office_hours": "Monday to Friday, 9am to 5pm",
+					"image": {
+						"id": "seed:/parishes/donore-church.webp",
+						"src": "/parishes/donore-church.webp",
+						"provider": "external",
+						"alt": "Nativity of Our Lady Church in Donore",
+						"width": 1739,
+						"height": 835
+					}
+				}
+			},
+			{
+				"id": "features",
+				"slug": "features",
+				"status": "published",
+				"data": {
+					"title": "What’s included",
+					"eyebrow": "The platform",
+					"excerpt": "Everything your parish needs online — designed, built and managed for you. One clear product, one calm workflow.",
+					"layout": [
+						{
+							"_key": "features",
+							"_type": "churchify_features",
+							"_version": 1,
+							"heading": "Built for the weekly rhythm of parish life.",
+							"intro": "From the weekend Mass schedule to the latest bulletin, make the essentials easy to find and easy to keep current."
+						}
+					]
+				}
+			},
+			{
+				"id": "parishes",
+				"slug": "parishes",
+				"status": "published",
+				"data": {
+					"title": "Examples of parish websites",
+					"eyebrow": "Parish showcase",
+					"excerpt": "Live parish websites with real local imagery, daily content, Mass times, donations, livestream and parish notices — built around the needs of each community.",
+					"layout": [
+						{
+							"_key": "showcase",
+							"_type": "churchify_showcase",
+							"_version": 1,
+							"heading": "Explore the parish websites.",
+							"intro": "Each website starts with the same parish essentials, shaped around the people, churches and needs of its own community."
+						}
+					]
+				}
+			},
+			{
+				"id": "pricing",
+				"slug": "pricing",
+				"status": "published",
+				"data": {
+					"title": "Parish website prices",
+					"eyebrow": "Pricing",
+					"excerpt": "There’s a one-off cost to build your website and a yearly fee for hosting and support.",
+					"setup_price": 2000,
+					"annual_price": 500,
+					"layout": [
+						{
+							"_key": "pricing",
+							"_type": "churchify_pricing",
+							"_version": 1,
+							"heading": "Everything included from day one.",
+							"intro": "Design, content setup, training and launch are included in the initial price. The annual fee covers hosting, support, updates, backups and technical care."
+						}
+					],
+					"content": [
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What’s included",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Custom design and build",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Daily liturgical content",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Mass times and parish bulletins",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Online donations set up with Stripe",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Livestream integration",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Social media and email newsletter setup",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Hosting, updates, backups and support",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						}
+					]
+				}
+			}
+		],
+		"parishes": [
+			{
+				"id": "donore-rossnaree-parish",
+				"slug": "donore-rossnaree-parish",
+				"status": "published",
+				"data": {
+					"title": "Donore & Rossnaree Parish",
+					"eyebrow": "Parish case study",
+					"excerpt": "A clear parish site with Mass information, online donations, parish news, newsletters and daily liturgical content.",
+					"location": "Co. Meath",
+					"website": "https://donorerossnareeparish.com/",
+					"sort_order": 1,
+					"image": {
+						"id": "seed:/parishes/donore-church.webp",
+						"src": "/parishes/donore-church.webp",
+						"provider": "external",
+						"alt": "Nativity of Our Lady Church in Donore",
+						"width": 1739,
+						"height": 835
+					},
+					"screenshot": {
+						"id": "seed:/parishes/screenshots/donore-rossnaree-parish.webp",
+						"src": "/parishes/screenshots/donore-rossnaree-parish.webp",
+						"provider": "external",
+						"alt": "Donore & Rossnaree Parish website homepage",
+						"width": 1600,
+						"height": 1000
+					},
+					"quote": "Bernard provides a professional service and has been a huge support since the installation of the parish website. Many parishioners have complimented the website design and how easy the website is to use. Indeed local schools and other parishes have also praised the website.",
+					"quote_name": "Fr. Mark English, Parish Administrator",
+					"content": [
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What this parish needed online.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Donore & Rossnaree needed a professional parish website that could serve local parishioners, schools, neighbouring parishes and people returning to the parish online.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Make Mass times, notices, sacraments and donations easy to reach from the first screen.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Use strong local parish imagery so the site feels rooted in Donore and Rossnaree.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Keep the editing process simple for regular parish office updates.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A polished parish hub with daily liturgical content and parish information.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Clear pathways for online donations, newsletters and Mass information.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A design that parishioners and local organisations can navigate comfortably.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						}
+					]
+				}
+			},
+			{
+				"id": "drumconrath-parish",
+				"slug": "drumconrath-parish",
+				"status": "published",
+				"data": {
+					"title": "Drumconrath Parish",
+					"eyebrow": "Parish case study",
+					"excerpt": "A welcoming parish website with prayer resources, livestream links, parish newsletter, daily readings and structured parish pages.",
+					"location": "Co. Meath",
+					"website": "https://www.drumconrathparish.ie/",
+					"sort_order": 2,
+					"image": {
+						"id": "seed:/parishes/drumconrath-home.webp",
+						"src": "/parishes/drumconrath-home.webp",
+						"provider": "external",
+						"alt": "Drumconrath parish church exterior",
+						"width": 1024,
+						"height": 683
+					},
+					"screenshot": {
+						"id": "seed:/parishes/screenshots/drumconrath-parish.webp",
+						"src": "/parishes/screenshots/drumconrath-parish.webp",
+						"provider": "external",
+						"alt": "Drumconrath Parish website homepage",
+						"width": 1600,
+						"height": 1000
+					},
+					"quote": "The site needed to feel devotional and useful at the same time, with prayer content sitting beside practical parish updates.",
+					"quote_name": "Drumconrath Parish",
+					"content": [
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What this parish needed online.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Drumconrath Parish needed a warm online presence that could carry both spiritual content and weekly parish information.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Give prayer, readings and rosary content a clear home.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Make newsletters, livestream and parish notices easy to find.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Use parish imagery that feels local rather than generic.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A parish site with daily spiritual content and practical weekly updates.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Clear access to livestream, newsletter and parish contact information.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A calm visual style that supports repeat visits.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						}
+					]
+				}
+			},
+			{
+				"id": "bohermeen-parish",
+				"slug": "bohermeen-parish",
+				"status": "published",
+				"data": {
+					"title": "Bohermeen Parish",
+					"eyebrow": "Parish case study",
+					"excerpt": "A clean parish hub for notices, newsletters, sacrament details, Mass information and useful community resources.",
+					"location": "Co. Meath",
+					"website": "https://bohermeenparish.ie/",
+					"sort_order": 3,
+					"image": {
+						"id": "seed:/parishes/bohermeen-church.webp",
+						"src": "/parishes/bohermeen-church.webp",
+						"provider": "external",
+						"alt": "Bohermeen parish church exterior",
+						"width": 1400,
+						"height": 934
+					},
+					"screenshot": {
+						"id": "seed:/parishes/screenshots/bohermeen-parish.webp",
+						"src": "/parishes/screenshots/bohermeen-parish.webp",
+						"provider": "external",
+						"alt": "Bohermeen Parish website homepage",
+						"width": 1600,
+						"height": 1000
+					},
+					"quote": "Bohermeen Parish needed a dependable website that would truly work for the parish and its community. From design to launch, every stage was handled professionally and efficiently. The finished website is easy to navigate, simple to manage, and provides parishioners with quick access to important information and updates.",
+					"quote_name": "Bohermeen Parish",
+					"content": [
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What this parish needed online.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Bohermeen Parish needed a practical structure for newsletters, notices, Mass information, parish groups and sacrament content.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Create a clear parish directory for important local information.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Keep notices and bulletins visible and easy to update.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Use strong parish photography across the page structure.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A structured parish hub for regular updates.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A simple route to bulletins, notices and local parish information.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A parish website that can grow as new content is added.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						}
+					]
+				}
+			},
+			{
+				"id": "holy-family-drogheda-parish",
+				"slug": "holy-family-drogheda-parish",
+				"status": "published",
+				"data": {
+					"title": "Holy Family Drogheda Parish",
+					"eyebrow": "Parish case study",
+					"excerpt": "A practical parish website for Mass times, notices, donations, livestream information and local community updates.",
+					"location": "Co. Louth",
+					"website": "https://holyfamilydrogheda.ie/",
+					"sort_order": 4,
+					"image": {
+						"id": "seed:/parishes/holy-family-church.webp",
+						"src": "/parishes/holy-family-church.webp",
+						"provider": "external",
+						"alt": "Holy Family Church in Drogheda",
+						"width": 960,
+						"height": 960
+					},
+					"screenshot": {
+						"id": "seed:/parishes/screenshots/holy-family-drogheda-parish.webp",
+						"src": "/parishes/screenshots/holy-family-drogheda-parish.webp",
+						"provider": "external",
+						"alt": "Holy Family Drogheda Parish website homepage",
+						"width": 1600,
+						"height": 1000
+					},
+					"quote": "Holy Family needed a direct, parishioner-first structure where Mass, notices and giving were never buried.",
+					"quote_name": "Holy Family Drogheda Parish",
+					"content": [
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What this parish needed online.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Holy Family Drogheda serves a busy parish community, so the website needed to be quick to scan and easy to keep current.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Prioritise Mass times, notices and donations.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Keep local imagery visible so the parish identity is clear.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Provide a structure that works well on mobile phones.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A clear parish site for day-to-day parish information.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Easy paths to donations, notices and livestream details.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A mobile-friendly experience for parishioners on the move.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						}
+					]
+				}
+			},
+			{
+				"id": "ballivor-kildalkey-parish",
+				"slug": "ballivor-kildalkey-parish",
+				"status": "published",
+				"data": {
+					"title": "Ballivor & Kildalkey Parish",
+					"eyebrow": "Parish case study",
+					"excerpt": "A full parish presence with Mass schedules, donation links, local history, schools, notices and parish office information.",
+					"location": "Co. Meath",
+					"website": "https://ballivorkildalkey.ie/",
+					"sort_order": 5,
+					"image": {
+						"id": "seed:/parishes/ballivor-church.jpg",
+						"src": "/parishes/ballivor-church.jpg",
+						"provider": "external",
+						"alt": "Ballivor parish church exterior",
+						"width": 1801,
+						"height": 949
+					},
+					"screenshot": {
+						"id": "seed:/parishes/screenshots/ballivor-kildalkey-parish.webp",
+						"src": "/parishes/screenshots/ballivor-kildalkey-parish.webp",
+						"provider": "external",
+						"alt": "Ballivor & Kildalkey Parish website homepage",
+						"width": 1600,
+						"height": 1000
+					},
+					"quote": "I highly recommend Bernard (and Greenberry) for his exceptional support and excellent website design. He has provided us with an outstanding website which we love to use. Our website's speed and user-friendliness, as well as hassle-free management...",
+					"quote_name": "Parish Secretary, Ballivor & Kildalkey Parish",
+					"content": [
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What this parish needed online.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Ballivor & Kildalkey needed a parish website that could represent multiple churches and provide a clear home for ongoing parish information.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Structure Mass times and parish information across multiple locations.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Bring parish history, schools and notices into one navigable site.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Add clear donation and contact routes.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A parish site that supports multiple communities.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Clear Mass, donation, history and parish office sections.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A structure that can handle both permanent pages and weekly updates.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						}
+					]
+				}
+			},
+			{
+				"id": "oldcastle-moylagh-parish",
+				"slug": "oldcastle-moylagh-parish",
+				"status": "published",
+				"data": {
+					"title": "Oldcastle & Moylagh Parish",
+					"eyebrow": "Parish case study",
+					"excerpt": "A parish site with news, newsletters, Mass times, daily readings, donations and the wider parish directory.",
+					"location": "Co. Meath",
+					"website": "https://oldcastlemoylaghparish.ie/",
+					"sort_order": 6,
+					"image": {
+						"id": "seed:/parishes/oldcastle-church.avif",
+						"src": "/parishes/oldcastle-church.avif",
+						"provider": "external",
+						"alt": "Oldcastle and Moylagh parish church exterior",
+						"width": 1663,
+						"height": 2560
+					},
+					"screenshot": {
+						"id": "seed:/parishes/screenshots/oldcastle-moylagh-parish.webp",
+						"src": "/parishes/screenshots/oldcastle-moylagh-parish.webp",
+						"provider": "external",
+						"alt": "Oldcastle & Moylagh Parish website homepage",
+						"width": 1600,
+						"height": 1000
+					},
+					"quote": "The website brings together the parish's weekly communication and its wider pastoral life in one dependable place.",
+					"quote_name": "Oldcastle & Moylagh Parish",
+					"content": [
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What this parish needed online.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Oldcastle & Moylagh needed a dependable parish website for Mass times, newsletters, news, readings and donation pathways.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Make newsletters, readings and parish updates easy to find.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Give donation links a clear and trustworthy position.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Support the parish directory with a clean page structure.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A parish website with strong weekly communication tools.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A clearer path to parish news, readings and donations.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A flexible structure for parish groups and pastoral information.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						}
+					]
+				}
+			},
+			{
+				"id": "duleek-bellewstown-parish",
+				"slug": "duleek-bellewstown-parish",
+				"status": "published",
+				"data": {
+					"title": "Duleek & Bellewstown Parish",
+					"eyebrow": "Parish case study",
+					"excerpt": "A connected parish website with livestream access, parish office details, Mass information, notices and support content.",
+					"location": "Co. Meath",
+					"website": "https://duleekbellewstownparish.com/",
+					"sort_order": 7,
+					"image": {
+						"id": "seed:/parishes/duleek-aerial.webp",
+						"src": "/parishes/duleek-aerial.webp",
+						"provider": "external",
+						"alt": "Aerial view of Duleek parish church and grounds",
+						"width": 1024,
+						"height": 682
+					},
+					"screenshot": {
+						"id": "seed:/parishes/screenshots/duleek-bellewstown-parish.webp",
+						"src": "/parishes/screenshots/duleek-bellewstown-parish.webp",
+						"provider": "external",
+						"alt": "Duleek & Bellewstown Parish website homepage",
+						"width": 1600,
+						"height": 1000
+					},
+					"quote": "Bernard was just great. He is very professional and he knew exactly what we wanted and needed. He helped us tremendously during COVID-19. Bernard created a website for the parish of Duleek and Bellewstown and I still get compliments about it to this day.",
+					"quote_name": "Fr. John Conlon, Parish Priest",
+					"content": [
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What this parish needed online.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Duleek & Bellewstown needed a parish website that could help keep the community connected during a difficult period and continue serving the parish afterwards.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Prioritise livestream, parish notices and practical parish information.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Use strong local imagery to make the parish immediately recognisable.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Create a managed structure the parish could rely on long-term.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A parish website that supported community connection during COVID-19.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A clear destination for livestream, notices and parish support information.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A site that continues to receive positive feedback from parishioners.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						}
+					]
+				}
+			},
+			{
+				"id": "st-marys-drogheda-parish",
+				"slug": "st-marys-drogheda-parish",
+				"status": "published",
+				"data": {
+					"title": "St. Mary's Drogheda Parish",
+					"eyebrow": "Parish case study",
+					"excerpt": "A polished parish website with Mass times, daily readings, parish information, sacrament pages and local news.",
+					"location": "Co. Louth",
+					"website": "https://stmarysdrogheda.ie/",
+					"sort_order": 8,
+					"image": {
+						"id": "seed:/parishes/st-marys-altar.jpg",
+						"src": "/parishes/st-marys-altar.jpg",
+						"provider": "external",
+						"alt": "St. Mary's Church altar in Drogheda",
+						"width": 1024,
+						"height": 573
+					},
+					"screenshot": {
+						"id": "seed:/parishes/screenshots/st-marys-drogheda-parish.webp",
+						"src": "/parishes/screenshots/st-marys-drogheda-parish.webp",
+						"provider": "external",
+						"alt": "St. Mary's Drogheda Parish website homepage",
+						"width": 1600,
+						"height": 1000
+					},
+					"quote": "St. Mary's needed a site that respected a beautiful church while making daily parish information clear and easy to reach.",
+					"quote_name": "St. Mary's Drogheda Parish",
+					"content": [
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What this parish needed online.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "St. Mary's Drogheda needed a polished parish website that could carry rich parish imagery, daily content and practical information.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Use the church interior and local imagery as a strong first impression.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Put daily readings, Mass times and parish news into a clear structure.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Keep sacrament and parish information easy to browse.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A visually strong parish website rooted in St. Mary's identity.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Clear paths to daily content, Mass times and parish information.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A site structure that supports both parishioners and visitors.",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						}
+					]
+				}
+			}
+		],
+		"features": [
+			{
+				"id": "mass-times",
+				"slug": "mass-times",
+				"status": "published",
+				"data": {
+					"title": "Mass Times",
+					"eyebrow": "Schedules",
+					"excerpt": "Mass times are one of the highest-value parts of a parish website, so Churchify makes them structured, prominent and easy to update.",
+					"sort_order": 1,
+					"image": {
+						"id": "seed:/parishes/screenshots/ballivor-kildalkey-parish.webp",
+						"src": "/parishes/screenshots/ballivor-kildalkey-parish.webp",
+						"provider": "external",
+						"alt": "Homepage of Ballivor & Kildalkey Parish, a live parish website built and managed by Churchify",
+						"width": 1600,
+						"height": 1000
+					},
+					"example": "/parishes/ballivor-kildalkey-parish/",
+					"content": [
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Mass times are the page people rely on most.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "For regular parishioners, visitors and people coming back after time away, the schedule has to be clear. It should answer when, where and whether a service is livestreamed.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Mass information is easy to scan on mobile.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Multiple churches and special services can be handled cleanly.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Parishioners do not have to hunt through PDFs for the current schedule.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The right time, place and context.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A structured Mass and service schedule that can show recurring times, special services, locations, Holy Days, confession and livestream labels.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "We can support recurring schedules, multiple churches, special Masses, Holy Days, confessions and livestream indicators.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The aim is simple: nobody should have to hunt for when and where Mass is happening.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "h3",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What Churchify sets up for you",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Recurring schedules",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Multiple churches",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Special services",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Livestream indicators",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						}
+					]
+				}
+			},
+			{
+				"id": "notices-and-bulletin",
+				"slug": "notices-and-bulletin",
+				"status": "published",
+				"data": {
+					"title": "Notices & Bulletin",
+					"eyebrow": "Parish updates",
+					"excerpt": "Publish weekly bulletins, notices and parish news in a way that is easy for the office and easy for parishioners to browse.",
+					"sort_order": 2,
+					"image": {
+						"id": "seed:/parishes/screenshots/bohermeen-parish.webp",
+						"src": "/parishes/screenshots/bohermeen-parish.webp",
+						"provider": "external",
+						"alt": "Homepage of Bohermeen Parish, a live parish website built and managed by Churchify",
+						"width": 1600,
+						"height": 1000
+					},
+					"example": "/parishes/bohermeen-parish/",
+					"content": [
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Parish updates are useful only when people can actually find them.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A good notices system keeps current information visible while still making older bulletins, news and pastoral updates easy to look back through.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The latest bulletin and notices stay close to the surface.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Important updates do not get lost in a messy feed.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Parishioners can find recent posts and previous bulletins more easily.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Clear updates without clutter.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Structured publishing for bulletins, news, death notices, events and archives, designed for both quick updates and easy browsing.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Your parish can upload the weekly bulletin, publish news, add notices and keep important pastoral updates visible.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Archives help parishioners find recent bulletins and previous notices without scrolling through a messy feed.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "h3",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What Churchify sets up for you",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Bulletin PDFs",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "News posts",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Death notices",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Searchable archives",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						}
+					]
+				}
+			},
+			{
+				"id": "daily-liturgical-content",
+				"slug": "daily-liturgical-content",
+				"status": "published",
+				"data": {
+					"title": "Daily Liturgical Content",
+					"eyebrow": "Faith and liturgy",
+					"excerpt": "Daily Catholic content keeps the parish website alive even when the office has not published a new notice.",
+					"sort_order": 3,
+					"image": {
+						"id": "seed:/parishes/screenshots/drumconrath-parish.webp",
+						"src": "/parishes/screenshots/drumconrath-parish.webp",
+						"provider": "external",
+						"alt": "Homepage of Drumconrath Parish, a live parish website built and managed by Churchify",
+						"width": 1600,
+						"height": 1000
+					},
+					"example": "/parishes/drumconrath-parish/",
+					"content": [
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The website can have a daily pastoral rhythm without daily admin.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Not every day brings a new parish notice, but every day has prayer, readings and liturgical life. This gives parishioners a reason to return between Sundays.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The site feels alive even on quieter parish-office days.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Prayer and liturgical content supports parishioners during the week.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Daily material is presented without manual morning updates.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A parish website with a daily rhythm.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Automatically refreshed Catholic content such as readings, feast information, saints, prayer resources and rosary mysteries, styled to sit naturally inside the parish site.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The site can show daily readings, feast information, saints, rosary mysteries and prayer resources without your team manually updating it every morning.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "It gives parishioners a reason to return, and it makes the website feel pastoral rather than static.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "h3",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What Churchify sets up for you",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Daily readings",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Feast of the day",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Saint of the day",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Rosary mysteries",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						}
+					]
+				}
+			},
+			{
+				"id": "livestream-integration",
+				"slug": "livestream-integration",
+				"status": "published",
+				"data": {
+					"title": "Livestream Integration",
+					"eyebrow": "Broadcast",
+					"excerpt": "We integrate the livestream your parish already uses, then make it easy for parishioners to find live Mass and recorded services.",
+					"sort_order": 4,
+					"image": {
+						"id": "seed:/parishes/screenshots/duleek-bellewstown-parish.webp",
+						"src": "/parishes/screenshots/duleek-bellewstown-parish.webp",
+						"provider": "external",
+						"alt": "Homepage of Duleek & Bellewstown Parish, a live parish website built and managed by Churchify",
+						"width": 1600,
+						"height": 1000
+					},
+					"example": "/parishes/duleek-bellewstown-parish/",
+					"content": [
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Live Mass should be one tap away when people need it.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Housebound parishioners, families travelling and people reconnecting with the parish often arrive looking for the stream first. The page should feel obvious, stable and respectful.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Parishioners can find live Mass without searching social feeds.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Service times and provider links sit beside the player.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The stream feels like part of the parish website, not an afterthought.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Your livestream, properly presented.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A livestream page and homepage placement for your existing provider, with embed support, service schedule context and clear fallback links.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "We can embed streams from the major providers parishioners already know, including YouTube, Facebook, ChurchServices.tv and Church TV style platforms.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The site makes livestream access clear, adds helpful service schedules, and keeps privacy/cookie behaviour as clean and compliant as the provider allows.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "h3",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What Churchify sets up for you",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Embedded player",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Service schedule",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Provider links",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Privacy-aware setup",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						}
+					]
+				}
+			},
+			{
+				"id": "online-donations",
+				"slug": "online-donations",
+				"status": "published",
+				"data": {
+					"title": "Online Donations",
+					"eyebrow": "Giving",
+					"excerpt": "We set up the Stripe donation flow for your parish, free of charge, and design the donation buttons so giving is simple and trustworthy.",
+					"sort_order": 5,
+					"image": {
+						"id": "seed:/parishes/screenshots/holy-family-drogheda-parish.webp",
+						"src": "/parishes/screenshots/holy-family-drogheda-parish.webp",
+						"provider": "external",
+						"alt": "Homepage of Holy Family Drogheda Parish, a live parish website built and managed by Churchify",
+						"width": 1600,
+						"height": 1000
+					},
+					"example": "/parishes/holy-family-drogheda-parish/",
+					"content": [
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Giving needs to feel secure, simple and appropriate for parish life.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "When donations are clear and trustworthy, parishioners are more likely to support their parish online, especially for recurring gifts or specific funds.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Parishioners can donate from a phone in a familiar payment flow.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Giving buttons are placed where people naturally expect them.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Recurring and fund-specific donations can be supported cleanly.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A clean, secure donation journey.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A Stripe-powered donation journey with parish-branded pages, clear giving buttons and support for one-off, recurring and fund-specific donations.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "We help your parish set up Stripe, create donation funds, and place clear giving buttons across the site.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Parishioners can donate from a phone or computer using a familiar payment flow. We can support one-off giving, recurring giving and fund-specific donation pages.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "h3",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What Churchify sets up for you",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Stripe account setup",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Donation page design",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Fund-specific buttons",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "One-off and recurring gifts",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						}
+					]
+				}
+			},
+			{
+				"id": "fully-managed-support",
+				"slug": "fully-managed-support",
+				"status": "published",
+				"data": {
+					"title": "Fully Managed Support",
+					"eyebrow": "Hosting and care",
+					"excerpt": "We manage the technical work in the background so your parish can focus on ministry, communication and community.",
+					"sort_order": 6,
+					"image": {
+						"id": "seed:/parishes/screenshots/donore-rossnaree-parish.webp",
+						"src": "/parishes/screenshots/donore-rossnaree-parish.webp",
+						"provider": "external",
+						"alt": "Homepage of Donore & Rossnaree Parish, a live parish website built and managed by Churchify",
+						"width": 1600,
+						"height": 1000
+					},
+					"example": "/parishes/donore-rossnaree-parish/",
+					"content": [
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Your parish gets a website without inheriting another system to maintain.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A parish website should not become a quiet pile of hosting renewals, plugin updates and security worries. Churchify keeps the technical layer cared for after launch.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Technical maintenance is handled before it becomes parish-office stress.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Backups, updates and hosting stay inside one managed service.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Your team has someone to contact when content or technical questions come up.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "No technical worry for the parish team.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Ongoing Churchify care covering hosting, SSL, backups, software updates, security checks, performance monitoring and practical support.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Churchify takes care of hosting, SSL, DNS, security, backups, software updates and performance monitoring.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "If something technical needs attention, we deal with it. If your team needs help with content, we are there too.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "h3",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What Churchify sets up for you",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Managed hosting",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Security updates",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Backups",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Support and maintenance",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						}
+					]
+				}
+			},
+			{
+				"id": "fast-beautiful-design",
+				"slug": "fast-beautiful-design",
+				"status": "published",
+				"data": {
+					"title": "Fast, Beautiful Design",
+					"eyebrow": "Design",
+					"excerpt": "We design every parish site to feel calm, clear and fast, with direct paths to Mass times, notices, donations, livestream and parish information.",
+					"sort_order": 7,
+					"image": {
+						"id": "seed:/parishes/screenshots/st-marys-drogheda-parish.webp",
+						"src": "/parishes/screenshots/st-marys-drogheda-parish.webp",
+						"provider": "external",
+						"alt": "Homepage of St. Mary's Drogheda Parish, a live parish website built and managed by Churchify",
+						"width": 1600,
+						"height": 1000
+					},
+					"example": "/parishes/st-marys-drogheda-parish/",
+					"content": [
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A parish website should make people feel oriented straight away.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "When someone lands on the site, they should know where to tap for Mass times, notices, contact details, donations or livestream. A polished design builds trust, but the real win is clarity.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Visitors can find high-value parish information without searching.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The site feels credible for new families, visitors and people returning to church.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Pages load comfortably on phones, even with photography and parish content.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A beautiful parish site should also be practical.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A custom Churchify design system for your parish website: responsive layouts, page templates, clear navigation, image handling, metadata and performance-minded build choices.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Parishioners arrive looking for specific things: Mass times, funeral notices, the bulletin, livestream, donations and contact details. The design puts those actions close to the surface.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "We keep pages fast, structured and accessible so the website works well for older parishioners, families on phones and visitors finding the parish through Google.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "h3",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What Churchify sets up for you",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Responsive layouts",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Performance-focused images",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "SEO-ready page structure",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Clear calls to action",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						}
+					]
+				}
+			},
+			{
+				"id": "easy-to-edit",
+				"slug": "easy-to-edit",
+				"status": "published",
+				"data": {
+					"title": "Easy to Edit",
+					"eyebrow": "Parish office",
+					"excerpt": "Update notices, pages, bulletins and parish events with a straightforward editor and training for your team.",
+					"sort_order": 8,
+					"image": {
+						"id": "seed:/parishes/screenshots/bohermeen-parish.webp",
+						"src": "/parishes/screenshots/bohermeen-parish.webp",
+						"provider": "external",
+						"alt": "Homepage of Bohermeen Parish, a live parish website built and managed by Churchify",
+						"width": 1600,
+						"height": 1000
+					},
+					"example": "/parishes/bohermeen-parish/",
+					"content": [
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Updates should feel like normal office work, not a technical project.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Parish teams need to publish notices, bulletins and page changes quickly. A calmer editing setup means the website stays current because the work is not intimidating.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Weekly bulletins and notices can be published quickly.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Staff and volunteers have a simpler handover when roles change.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The website is easier to keep fresh after launch.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Designed around normal parish office work.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A the website editor editing setup tailored to parish content, with reusable fields and blocks for common updates rather than an empty generic editor.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "You do not need to learn a complicated website system. We configure the website editor so your team can publish notices, update pages and upload weekly bulletins from a clean editor.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Training, documentation and ongoing support are included, so a new parish secretary or volunteer can be brought up to speed without stress.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "h3",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What Churchify sets up for you",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "editor",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Reusable content blocks",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Bulletin uploads",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Training and documentation",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						}
+					]
+				}
+			},
+			{
+				"id": "email-newsletter",
+				"slug": "email-newsletter",
+				"status": "published",
+				"data": {
+					"title": "Email Newsletter",
+					"eyebrow": "Communication",
+					"excerpt": "Churchify can help your parish collect subscribers, manage consent and send bulletins or news by email.",
+					"sort_order": 9,
+					"image": {
+						"id": "seed:/parishes/screenshots/oldcastle-moylagh-parish.webp",
+						"src": "/parishes/screenshots/oldcastle-moylagh-parish.webp",
+						"provider": "external",
+						"alt": "Homepage of Oldcastle & Moylagh Parish, a live parish website built and managed by Churchify",
+						"width": 1600,
+						"height": 1000
+					},
+					"example": "/parishes/oldcastle-moylagh-parish/",
+					"content": [
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Email helps parishioners keep up without checking the website every day.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A parish newsletter gives people a simple way to receive bulletins and important updates directly, with consent handled clearly from the start.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Parishioners can opt in to receive updates in their inbox.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Consent and unsubscribe expectations are built into the flow.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Weekly bulletins or selected news can be sent with less manual work.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A mailing list your parish can trust.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A parish mailing list setup with signup forms, consent handling, unsubscribe links and automatic emails for bulletins or selected news.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "We set up a mailing list with clear consent, parish-branded signup forms and unsubscribe links in every email.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Weekly bulletins and selected website news can be sent automatically to parishioners who choose to receive them.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "h3",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What Churchify sets up for you",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Subscriber signup",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Consent records",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Automatic bulletin emails",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Easy unsubscribe",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						}
+					]
+				}
+			},
+			{
+				"id": "social-media-integration",
+				"slug": "social-media-integration",
+				"status": "published",
+				"data": {
+					"title": "Social Media Integration",
+					"eyebrow": "Communication",
+					"excerpt": "Publish once on the parish website, then send selected updates to the social channels your parish uses.",
+					"sort_order": 10,
+					"image": {
+						"id": "seed:/parishes/screenshots/oldcastle-moylagh-parish.webp",
+						"src": "/parishes/screenshots/oldcastle-moylagh-parish.webp",
+						"provider": "external",
+						"alt": "Homepage of Oldcastle & Moylagh Parish, a live parish website built and managed by Churchify",
+						"width": 1600,
+						"height": 1000
+					},
+					"example": "/parishes/oldcastle-moylagh-parish/",
+					"content": [
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Parish news should start in one reliable place, then travel further.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Social media is useful, but it should not become the only home for important parish updates. Churchify helps the website remain the source of truth.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The parish avoids rewriting the same update in several places.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Website news can reach people on the channels they already check.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Approval settings help the parish stay in control of what is shared.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Publish once, share everywhere that matters.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A publishing workflow that turns selected website posts into prepared social updates for channels such as Facebook, Instagram and Bluesky, with approval rules where needed.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "We can connect website news and notices to parish social channels, with approval rules where needed so your parish stays in control.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "This reduces duplicate admin and helps parishioners see important updates on Facebook, Instagram and Bluesky.",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "h3",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What Churchify sets up for you",
+									"marks": []
+								}
+							],
+							"markDefs": []
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Channel connection",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Auto-post rules",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Manual approval option",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Post previews",
+									"marks": []
+								}
+							],
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1
+						}
+					]
+				}
+			}
+		]
+	}
+}

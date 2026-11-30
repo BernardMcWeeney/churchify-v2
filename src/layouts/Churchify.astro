@@ -1,0 +1,197 @@
+---
+import { getEmDashEntry, getMenuWithCacheHint, getSiteSettingsWithCacheHint } from "emdash";
+import { EmDashBodyEnd, EmDashBodyStart, EmDashHead, Image } from "emdash/ui";
+import { createPublicPageContext } from "emdash/page";
+import NavLinks from "../components/NavLinks.astro";
+import { seedText } from "../utils/parish-copy";
+import {
+	defaultEmail,
+	defaultImage,
+	primaryNavigation,
+	siteOrigin,
+	structuredData,
+} from "../utils/site";
+import "../styles/tokens.css";
+import "../styles/theme.css";
+
+interface Props {
+	title?: string;
+	pageTitle?: string | null;
+	description?: string | null;
+	image?: string | null;
+	canonical?: string | null;
+	robots?: string | null;
+	content?: { collection: string; id: string; slug: string };
+	breadcrumbs?: { label: string; href: string }[];
+	jsonLd?: object;
+}
+
+const { title, pageTitle, description, image, canonical, robots, content, breadcrumbs, jsonLd } =
+	Astro.props;
+const [settingsResult, menuResult, footerResult, contactResult] = await Promise.all([
+	getSiteSettingsWithCacheHint(),
+	getMenuWithCacheHint("primary"),
+	getMenuWithCacheHint("footer"),
+	getEmDashEntry("pages", "contact"),
+]);
+if (Astro.cache?.enabled) {
+	Astro.cache.set(settingsResult.cacheHint);
+	Astro.cache.set(menuResult.cacheHint);
+	Astro.cache.set(footerResult.cacheHint);
+	Astro.cache.set(contactResult.cacheHint);
+}
+const settings = settingsResult.data;
+const siteName = settings.title || "Churchify";
+const tagline = settings.tagline || "Fully managed websites for Catholic parishes across Ireland.";
+const currentPath = Astro.url.pathname;
+const isHome = currentPath === "/";
+const isContact = currentPath === "/contact/";
+const separator = settings.seo?.titleSeparator?.trim() || "|";
+const fullTitle = title ? (isHome ? title : `${title} ${separator} ${siteName}`) : siteName;
+const editOrPreview = Astro.url.searchParams.has("_edit") || Astro.url.searchParams.has("_preview");
+const logo = settings.logo?.url
+	? { ...settings.logo, id: settings.logo.mediaId, src: settings.logo.url }
+	: null;
+const page = createPublicPageContext({
+	url: new URL(currentPath, siteOrigin),
+	locale: "en-IE",
+	kind: content ? "content" : "custom",
+	pageType: "website",
+	title: fullTitle,
+	pageTitle: pageTitle || title || siteName,
+	description: description || tagline,
+	image: image || new URL(defaultImage, siteOrigin).href,
+	canonical: canonical || new URL(currentPath, siteOrigin).href,
+	content,
+	siteName,
+	siteUrl: siteOrigin,
+	seo: {
+		robots: editOrPreview ? "noindex, nofollow" : robots || "index, follow, max-image-preview:large",
+	},
+});
+const navItems = (menuResult.data?.items ?? primaryNavigation).map((item) => ({
+	...item,
+	label:
+		item.url === "/features/"
+			? seedText(item.label, "Features", "What’s included")
+			: item.url === "/parishes/"
+				? seedText(item.label, "Showcase", "Examples")
+				: item.label,
+}));
+const ctaMenu = footerResult.data;
+const ctaLinks = ctaMenu?.items ?? [{ label: "Start your parish site", url: "/contact/" }];
+const contact = contactResult.entry?.data;
+const email = contact?.email?.trim() || defaultEmail;
+const ctaHeading = ctaMenu?.label || "Let’s talk about your parish website.";
+---
+
+<!doctype html>
+<html lang="en-IE">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#fbf9f4" />
+		<meta property="og:locale" content="en_IE" />
+		<title>{fullTitle}</title>
+		{!settings.favicon?.url && <link rel="icon" href="/favicon.svg" type="image/svg+xml" />}
+		<link
+			rel="preload"
+			href="/fonts/playfair-display-normal.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin="anonymous"
+		/>
+		<EmDashHead {page} />
+		{jsonLd && <script type="application/ld+json" is:inline set:html={structuredData(jsonLd)} />}
+	</head>
+	<body>
+		<EmDashBodyStart {page} />
+		<a href="#main" class="skip-link">
+			Skip to content
+		</a>
+		<header class="site-header">
+			<div class="frame header-inner">
+				<a class="wordmark" href="/" aria-label={`${siteName} home`}>
+					{logo ? (
+						<Image image={logo} alt={siteName} priority />
+					) : (
+						<>
+							<img width="37" height="37" src="/favicon.svg" alt="" />
+							{siteName}
+						</>
+					)}
+				</a>
+				<nav class="main-nav" aria-label="Main navigation">
+					<NavLinks items={navItems} {currentPath} />
+				</nav>
+				{Astro.locals.user && (
+					<a class="admin-link" href="/_emdash/admin/">
+						Edit site
+					</a>
+				)}
+			</div>
+		</header>
+		<main id="main">
+			{breadcrumbs && (
+				<nav class="frame crumbs" aria-label="Breadcrumb">
+					<ol>
+						{breadcrumbs.map((item, index) => (
+							<li>
+								{index === breadcrumbs.length - 1 ? (
+									<span aria-current="page">{item.label}</span>
+								) : (
+									<a href={item.href}>{item.label}</a>
+								)}
+							</li>
+						))}
+					</ol>
+				</nav>
+			)}
+			<slot />
+		</main>
+		<footer class="site-footer">
+			<div class="frame">
+				{!isContact && ctaLinks.length > 0 && (
+					<div class="footer-cta">
+						<h2>{ctaHeading}</h2>
+						<div class="button-row">
+							{ctaLinks.map((link) => (
+								<a class="button button-gold" href={link.url}>
+									{link.url === "/contact/"
+										? seedText(link.label, "Start your parish site", "Talk to us")
+										: link.label}
+								</a>
+							))}
+						</div>
+					</div>
+				)}
+				<div class="footer-main">
+					<div>
+						<a class="wordmark" href="/">
+							{logo ? (
+								<Image image={logo} alt={siteName} />
+							) : (
+								<>
+									<img width="37" height="37" src="/favicon.svg" alt="" />
+									{siteName}
+								</>
+							)}
+						</a>
+						<p>{tagline}</p>
+					</div>
+					<nav aria-label="Footer navigation">
+						<NavLinks items={navItems} {currentPath} />
+					</nav>
+					<div class="footer-contact">
+						<a href={`mailto:${email}`}>{email}</a>
+						{contact?.location && <p>{contact.location}</p>}
+					</div>
+				</div>
+				<p class="copyright">
+					© {new Date().getFullYear()} {siteName}
+				</p>
+			</div>
+		</footer>
+		<EmDashBodyEnd {page} />
+	</body>
+</html>

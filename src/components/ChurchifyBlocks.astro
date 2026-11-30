@@ -1,0 +1,25 @@
+---
+import { Blocks, defineBlockComponents } from "emdash/ui";
+import type { PageLayoutBlock } from "../../emdash-env";
+import FeatureList from "./churchify/FeatureList.astro";
+import ParishList from "./churchify/ParishList.astro";
+import Pricing from "./churchify/Pricing.astro";
+import Quote from "./churchify/Quote.astro";
+import Steps from "./churchify/Steps.astro";
+import FAQ from "./churchify/FAQ.astro";
+
+interface Props {
+	value?: PageLayoutBlock[] | null;
+}
+const { value } = Astro.props;
+const components = defineBlockComponents<PageLayoutBlock>({
+	churchify_showcase: ParishList,
+	churchify_features: FeatureList,
+	churchify_pricing: Pricing,
+	churchify_quote: Quote,
+	churchify_steps: Steps,
+	churchify_faq: FAQ,
+});
+---
+
+<Blocks {value} {components} />

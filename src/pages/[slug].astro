@@ -1,0 +1,121 @@
+---
+import { decodeSlug, getEditMeta, getEmDashEntry } from "emdash";
+import { Image, PortableText } from "emdash/ui";
+import Churchify from "../layouts/Churchify.astro";
+import ChurchifyBlocks from "../components/ChurchifyBlocks.astro";
+import { contentSeo, defaultEmail } from "../utils/site";
+import { seedText } from "../utils/parish-copy";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug || slug.includes(".")) return Astro.rewrite("/404");
+const { entry, error, cacheHint } = await getEmDashEntry("pages", slug);
+if (error) throw error;
+if (!entry) return Astro.rewrite("/404");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const { data, edit } = entry;
+const defaultTitles: Record<string, string> = {
+	about: "About Our Managed Parish Website Service",
+	contact: "Start Your Parish Website",
+	features: "Parish Website Features, from Mass Times to Donations",
+	parishes: "Parish Website Showcase",
+	pricing: "Pricing for Managed Parish Websites",
+};
+const seo = contentSeo(entry, "pages", defaultTitles[slug]);
+const isContact = slug === "contact";
+const showContent = data.content && (data.content.length || getEditMeta(data.content));
+const email = data.email?.trim() || defaultEmail;
+const starterLabels: Record<string, string> = {
+	contact: "Contact",
+	features: "The platform",
+	parishes: "Parish showcase",
+	pricing: "Pricing",
+};
+const title =
+	slug === "contact"
+		? seedText(data.title, "Get in touch", "Talk to us about your parish")
+		: slug === "features"
+			? seedText(data.title, "The complete parish website", "What’s included")
+			: slug === "parishes"
+				? seedText(data.title, "Parish website showcase", "Examples of parish websites")
+				: slug === "pricing"
+					? seedText(data.title, "Simple, transparent pricing", "Parish website prices")
+					: data.title;
+const intro =
+	slug === "pricing"
+		? seedText(
+				data.excerpt,
+				"One clear Churchify package for parishes: €2,000 setup, then €500 per year — fully managed.",
+				"There’s a one-off cost to build your website and a yearly fee for hosting and support.",
+			)
+		: isContact
+			? seedText(
+					data.excerpt,
+					"Ready to bring your parish online? We'd love to hear from you.",
+					"Tell us your parish name and what you need. If you’d prefer a phone call, include your number.",
+				)
+			: data.excerpt;
+---
+
+<Churchify
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	image={seo.ogImage}
+	canonical={seo.canonical}
+	robots={seo.robots}
+	content={{ collection: "pages", id: data.id, slug: entry.id }}
+>
+	<div class="frame page-hero" {...edit}>
+		<div>
+			{data.eyebrow && data.eyebrow !== starterLabels[slug] && (
+				<p class="eyebrow accent-label" {...edit.eyebrow}>
+					{data.eyebrow}
+				</p>
+			)}
+			<h1 {...edit.title}>{title}</h1>
+			{intro && (
+				<p class="lead" {...edit.excerpt}>
+					{intro}
+				</p>
+			)}
+			{isContact && (
+				<div class="contact-actions">
+					<a
+						class="button contact-email"
+						href={`mailto:${encodeURIComponent(email).replace("%40", "@")}?subject=Churchify%20parish%20website%20enquiry`}
+					>
+						Email <span {...edit.email}>{email}</span>
+					</a>
+					<dl class="contact-details">
+						{data.location && (
+							<div>
+								<dt>Based in</dt>
+								<dd {...edit.location}>{data.location}</dd>
+							</div>
+						)}
+						{data.office_hours && (
+							<div>
+								<dt>Office hours</dt>
+								<dd {...edit.office_hours}>{data.office_hours}</dd>
+							</div>
+						)}
+					</dl>
+				</div>
+			)}
+		</div>
+		{data.image && (
+			<figure class="page-hero-image" {...edit.image}>
+				<Image image={data.image} priority />
+			</figure>
+		)}
+	</div>
+	<div class="page-blocks" {...edit.layout}>
+		<ChurchifyBlocks value={data.layout} />
+	</div>
+	{showContent && (
+		<article class="frame section rich-text" {...edit.content}>
+			<PortableText value={data.content} />
+		</article>
+	)}
+</Churchify>

@@ -1,0 +1,37 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "churchify-v2",
+	"main": "./src/worker.ts",
+	"workers_dev": true,
+	"preview_urls": false,
+	"compatibility_date": "2026-11-27",
+	"compatibility_flags": ["nodejs_compat"],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "churchify-v2",
+		},
+	],
+	"r2_buckets": [
+		{
+			"binding": "MEDIA",
+			"bucket_name": "churchify-v2-media",
+		},
+	],
+	"send_email": [
+		{ "name": "EMAIL", "allowed_sender_addresses": ["cms@notify.churchify.ie"] },
+	],
+	// Co-editing rooms, one Durable Object per entry being edited
+	"durable_objects": {
+		"bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }],
+	},
+	"exports": {
+		"EmDashRoom": { "type": "durable-object", "storage": "sqlite" },
+	},
+	// Add a Worker Loader alongside EmDash's sandboxRunner if sandboxed plugins are enabled.
+	"observability": { "enabled": true, "head_sampling_rate": 0.1 },
+	// General maintenance cron trigger
+	"triggers": {
+		"crons": ["* * * * *"],
+	},
+}

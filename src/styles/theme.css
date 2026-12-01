@@ -498,7 +498,17 @@ parish-testimonials:has(.testimonial-controls:not([hidden])) .testimonial-track 
 .site-footer nav a { display: inline-flex; min-height: 44px; align-items: center; font-size: 0.9rem; text-decoration: none; }
 .site-footer nav a:hover, .site-footer nav [aria-current="page"] { text-decoration: underline; text-decoration-color: var(--gold); }
 .footer-contact a { overflow-wrap: anywhere; color: var(--gold); font-weight: 600; }
-.copyright { padding-block: 1rem 1.25rem; border-top: 1px solid #526170; color: #d3d9df; font-size: 0.8rem; }
+.footer-meta {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0.35rem 1rem;
+	padding-block: 1rem 1.25rem;
+	border-top: 1px solid #526170;
+	color: #d3d9df;
+	font-size: 0.8rem;
+}
+.footer-meta a:is(:hover, :focus-visible) { color: #fff; }
 
 @media (min-width: 1000px) {
 	.feature-grid > li:not(:nth-child(3n)) { border-inline-end: 1px solid var(--color-border); }

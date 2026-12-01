@@ -125,7 +125,10 @@ const { email } = getContact(contactResult.entry?.data as Parameters<typeof getC
 					<nav aria-label="Footer navigation"><NavLinks items={primaryNavigation} {currentPath} /></nav>
 					<div class="footer-contact"><a href={`mailto:${email}`}>{email}</a><p>Ireland</p></div>
 				</div>
-				<p class="copyright">© {new Date().getFullYear()} {siteName}</p>
+				<div class="footer-meta">
+					<p>© {new Date().getFullYear()} {siteName}</p>
+					<p>Designed by <a href="https://greenberry.ie" target="_blank" rel="noopener" class="motion-safe:transition-colors">Greenberry</a></p>
+				</div>
 			</div>
 		</footer>
 		<EmDashBodyEnd {page} />

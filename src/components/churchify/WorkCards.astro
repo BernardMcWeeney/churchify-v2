@@ -1,0 +1,42 @@
+---
+import { Image } from "emdash/ui";
+import type { MediaValue } from "emdash";
+import { entryPath } from "../../utils/site";
+import Icon from "./Icon.astro";
+import { parishProjects, projectScreenshot } from "../../utils/churchify-content";
+
+interface Props {
+	entries: ReadonlyArray<{
+		id: string;
+		data: { title: string; excerpt?: string; location?: string; image?: MediaValue; screenshot?: MediaValue };
+	}>;
+	showDescriptions?: boolean;
+}
+const { entries, showDescriptions = false } = Astro.props;
+---
+<ul class="work-grid" role="list">
+	{entries.map(({ id, data }) => {
+		const screenshot = projectScreenshot(id, data.screenshot);
+		const image = screenshot || data.image;
+		const description = parishProjects[id]?.heading || data.excerpt;
+		return (
+			<li>
+				<a class="work-card" href={entryPath("parishes", id)}>
+					{image && (
+						<div class:list={["work-image", screenshot && "work-screenshot"]}>
+							<Image {image} alt="" sizes="(min-width: 1000px) 370px, (min-width: 620px) 45vw, 90vw" />
+						</div>
+					)}
+					<div class="work-card-meta">
+						<div>
+							{data.location && <p class="card-label">{data.location}</p>}
+							<h3>{data.title}</h3>
+						</div>
+						<span class="round-icon"><Icon name="arrow" size={18} /></span>
+					</div>
+					{showDescriptions && description && <p class="work-excerpt">{description}</p>}
+				</a>
+			</li>
+		);
+	})}
+</ul>

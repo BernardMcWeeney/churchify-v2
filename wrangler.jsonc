@@ -4,13 +4,22 @@
 	"main": "./src/worker.ts",
 	"workers_dev": true,
 	"preview_urls": false,
+	// These routes sit in front of the existing Cloudflare origins for rollback.
+	"routes": [
+		{ "pattern": "churchify.ie/*", "zone_name": "churchify.ie" },
+		{ "pattern": "www.churchify.ie/*", "zone_name": "churchify.ie" },
+	],
 	"compatibility_date": "2026-11-27",
 	"compatibility_flags": ["nodejs_compat"],
 	"d1_databases": [
 		{
 			"binding": "DB",
 			"database_name": "churchify-v2",
+			"database_id": "d62c86b3-8a8f-450b-9112-701ba59a3f9e",
 		},
+	],
+	"kv_namespaces": [
+		{ "binding": "SESSION", "id": "f34c1fd924ca4e6c9ab2224af2e8785c" },
 	],
 	"r2_buckets": [
 		{
@@ -20,6 +29,9 @@
 	],
 	"send_email": [
 		{ "name": "EMAIL", "allowed_sender_addresses": ["cms@notify.churchify.ie"] },
+	],
+	"ratelimits": [
+		{ "name": "CONTACT_RATE_LIMIT", "namespace_id": "204715329", "simple": { "limit": 4, "period": 60 } },
 	],
 	// Co-editing rooms, one Durable Object per entry being edited
 	"durable_objects": {

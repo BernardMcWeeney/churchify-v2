@@ -1,0 +1,39 @@
+---
+import Icon from "./Icon.astro";
+import { faq } from "../../utils/churchify-content";
+import { euro, type Pricing } from "../../utils/pricing";
+
+interface Props {
+	pricing: Pricing;
+}
+const { pricing: { setup, annual } } = Astro.props;
+const includes = [
+	"Custom website design, setup and parish-office training",
+	"Mass times, daily readings, notices and bulletins",
+	"Stripe donations and livestream integration",
+	"Links to neighbouring parishes and pastoral areas",
+	"Social media and email newsletter setup",
+	"Hosting, backups, security updates and ongoing support",
+];
+---
+<section class="frame pricing-plan grid items-center gap-8 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] xl:gap-16" aria-labelledby="pricing-plan">
+	<div class="price-card">
+		<p class="eyebrow" id="pricing-plan">Managed parish website</p>
+		<div class="price-main"><strong>{euro.format(setup)}</strong><span>one-off setup</span></div>
+		<p class="price-renewal"><strong>{euro.format(annual)}</strong> per year</p>
+		<p class="price-total">First-year total {euro.format(setup + annual)}</p>
+		<a class="button button-gold" href="/contact/">Talk to us <Icon name="arrow" /></a>
+	</div>
+	<div class="plan-includes">
+		<h2>What’s included</h2>
+		<ul role="list">
+			{includes.map((item) => <li><Icon name="check" /> {item}</li>)}
+		</ul>
+	</div>
+</section>
+<section class="frame section faq-section" aria-labelledby="faq-title">
+	<h2 id="faq-title">Common questions.</h2>
+	<div class="faq-list">
+		{faq.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+	</div>
+</section>

@@ -1,0 +1,115 @@
+---
+import { getEditMeta, getEmDashEntry } from "emdash";
+import { PortableText } from "emdash/ui";
+import Icon from "../components/churchify/Icon.astro";
+import Churchify from "../layouts/Churchify.astro";
+import { pageText } from "../utils/churchify-content";
+import { contactLimits, contactSubjects, submitContact } from "../utils/contact-form";
+import { contentSeo, defaultEmail, getContact } from "../utils/site";
+
+let failure = null;
+const sent = Astro.request.method === "GET" && Astro.url.searchParams.get("sent") === "1";
+if (Astro.request.method === "POST") {
+	Astro.response.headers.set("Cache-Control", "no-store");
+	failure = await submitContact(Astro.request);
+	if (!failure) return Astro.redirect("/contact/?sent=1", 303);
+	Astro.response.status = failure.status;
+	if (failure.status === 429) Astro.response.headers.set("Retry-After", "60");
+}
+
+const { entry, error, cacheHint } = await getEmDashEntry("pages", "contact");
+if (error) throw error;
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const { data, edit } = entry ?? {};
+const title = pageText("contact", "title", data?.title);
+const intro = pageText("contact", "excerpt", data?.excerpt);
+const seo = entry ? contentSeo(entry, "pages", "Contact Us About Your Parish Website") : null;
+const contact = getContact(data as Parameters<typeof getContact>[0]);
+const values = failure?.values;
+const errors = failure?.errors;
+const showContent = data?.content && (data.content.length || getEditMeta(data.content));
+---
+<Churchify
+	title={seo?.title || "Contact Us About Your Parish Website"}
+	pageTitle={seo?.ogTitle}
+	description={seo?.description && seo.description !== data?.excerpt ? seo.description : intro}
+	image={seo?.ogImage}
+	canonical={seo?.canonical}
+	robots={seo?.robots}
+	content={entry ? { collection: "pages", id: entry.data.id, slug: entry.id } : undefined}
+>
+	<section class="frame contact-layout" {...edit}>
+		<header class="contact-intro min-w-0">
+			<p class="eyebrow eyebrow-rule">Contact</p>
+			<h1 {...edit?.title}>{title}</h1>
+			<p class="lead" {...edit?.excerpt}>{intro}</p>
+		</header>
+
+		<div class="contact-form-panel">
+			<h2>Send us a message</h2>
+			{sent && <p class="form-notice" role="status"><Icon name="check" size={19} /> Thanks for getting in touch. We’ll reply by email.</p>}
+			{failure && (
+				<p class="form-notice form-error" role="alert">
+					{failure.message}
+					{failure.status === 503 && <a href={`mailto:${defaultEmail}`}>{defaultEmail}</a>}
+				</p>
+			)}
+			<form method="post" action="/contact/" class="contact-form grid gap-4">
+				<div class="grid gap-4 sm:grid-cols-2">
+					<div class="form-field">
+						<label for="name">Your name</label>
+						<input type="text" id="name" name="name" autocomplete="name" required maxlength={contactLimits.name} value={values?.name} aria-invalid={errors?.name ? "true" : undefined} aria-describedby={errors?.name ? "error-name" : undefined} />
+						{errors?.name && <small id="error-name">{errors.name}</small>}
+					</div>
+					<div class="form-field">
+						<label for="email">Email address</label>
+						<input type="email" id="email" name="email" autocomplete="email" required maxlength={contactLimits.email} value={values?.email} aria-invalid={errors?.email ? "true" : undefined} aria-describedby={errors?.email ? "error-email" : undefined} />
+						{errors?.email && <small id="error-email">{errors.email}</small>}
+					</div>
+				</div>
+				<div class="grid gap-4 sm:grid-cols-2">
+					<div class="form-field">
+						<label for="parish">Parish <span class="form-optional">(optional)</span></label>
+						<input type="text" id="parish" name="parish" autocomplete="organization" maxlength={contactLimits.parish} value={values?.parish} aria-invalid={errors?.parish ? "true" : undefined} aria-describedby={errors?.parish ? "error-parish" : undefined} />
+						{errors?.parish && <small id="error-parish">{errors.parish}</small>}
+					</div>
+					<div class="form-field">
+						<label for="subject">Subject</label>
+						<select id="subject" name="subject" required aria-invalid={errors?.subject ? "true" : undefined} aria-describedby={errors?.subject ? "error-subject" : undefined}>
+							<option value="" disabled selected={!values?.subject || Boolean(errors?.subject)}>Choose a subject</option>
+							{contactSubjects.map((subject) => <option value={subject} selected={values?.subject === subject}>{subject}</option>)}
+						</select>
+						{errors?.subject && <small id="error-subject">{errors.subject}</small>}
+					</div>
+				</div>
+				<div class="form-field">
+					<label for="message">Message</label>
+					<textarea id="message" name="message" rows="5" required maxlength={contactLimits.message} aria-invalid={errors?.message ? "true" : undefined} aria-describedby={errors?.message ? "error-message" : undefined}>{values?.message ?? ""}</textarea>
+					{errors?.message && <small id="error-message">{errors.message}</small>}
+				</div>
+				<div hidden>
+					<label>Company website <input name="company_website" type="text" tabindex="-1" autocomplete="off" /></label>
+				</div>
+				<div>
+					<label class="form-consent">
+						<input type="checkbox" name="consent" value="yes" required checked={values?.consent} aria-invalid={errors?.consent ? "true" : undefined} aria-describedby={errors?.consent ? "error-consent" : undefined} />
+						<span>I agree to Churchify using my details to reply to this enquiry.</span>
+					</label>
+					{errors?.consent && <small class="form-field-error" id="error-consent">{errors.consent}</small>}
+				</div>
+				<button class="button button-gold" type="submit">Send message <Icon name="arrow" size={18} /></button>
+			</form>
+		</div>
+
+		<aside class="min-w-0 contact-aside">
+			<div class="contact-alternative">
+				<h2>Prefer to email?</h2>
+				<a class="text-link" href={`mailto:${contact.email}`}><Icon name="mail" size={18} /> {contact.email}</a>
+				<p>{contact.location}<br />{contact.hours}</p>
+			</div>
+			<a class="text-link" href="/pricing/">See parish website pricing <Icon name="arrow" size={18} /></a>
+		</aside>
+	</section>
+	{showContent && <article class="frame section prose" {...edit?.content}><PortableText value={data?.content} /></article>}
+</Churchify>

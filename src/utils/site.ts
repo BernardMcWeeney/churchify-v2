@@ -6,12 +6,27 @@ export const defaultEmail = "info@churchify.ie";
 export const defaultImage = "/parishes/st-marys-altar.jpg";
 
 export const primaryNavigation = [
-	{ label: "What’s included", url: "/features/", target: undefined },
-	{ label: "Examples", url: "/parishes/", target: undefined },
-	{ label: "Pricing", url: "/pricing/", target: undefined },
-	{ label: "About", url: "/about/", target: undefined },
-	{ label: "Contact", url: "/contact/", target: undefined },
+	{ label: "Home", url: "/" },
+	{ label: "About", url: "/about/" },
+	{ label: "Our Work", url: "/parishes/" },
+	{ label: "Pricing", url: "/pricing/" },
+	{ label: "Features", url: "/features/" },
+	{ label: "Contact", url: "/contact/" },
 ];
+
+export function getContact(data?: {
+	email?: string;
+	location?: string;
+	office_hours?: string;
+} | null) {
+	return {
+		email: data?.email?.trim() || defaultEmail,
+		location: data?.location && data.location !== "County Meath, Ireland"
+			? data.location
+			: "County Meath, serving parishes across Ireland",
+		hours: data?.office_hours || "Monday to Friday, 9am–5pm",
+	};
+}
 
 export function entryPath(collection: "pages" | "features" | "parishes", slug: string) {
 	if (collection === "pages" && slug === "home") return "/";
@@ -50,7 +65,7 @@ export function contentSeo<T extends { title?: string | null; image?: MediaValue
 export async function listEntries<T extends "features" | "parishes">(collection: T, limit = 100) {
 	const result = await getEmDashCollection(collection, {
 		limit: Math.min(Math.max(Math.trunc(limit), 1), 100),
-		orderBy: { sort_order: "asc", published_at: "desc" },
+		orderBy: { published_at: "desc" },
 	});
 	if (result.error) throw result.error;
 	return result;

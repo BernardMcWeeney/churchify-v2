@@ -1,0 +1,21 @@
+---
+const steps = [
+	["Talk through the parish’s needs", "We agree what people should be able to find quickly and which parts of your current website to bring across."],
+	["Build and review the website", "We design it around your parish, set up the essentials and give your team a chance to review everything before launch."],
+	["Train your team and stay in touch", "We show you how to update the site. Churchify handles hosting, security and technical support."],
+];
+---
+<section class="frame section steps-section" aria-labelledby="steps-title">
+	<div class="section-heading">
+		<h2 id="steps-title">From first conversation to launch.</h2>
+	</div>
+	<ol class="step-grid grid list-none gap-5 p-0 md:grid-cols-3">
+		{steps.map(([title, detail], index) => (
+			<li>
+				<span class="step-number" aria-hidden="true">{index + 1}</span>
+				<h3>{title}</h3>
+				<p>{detail}</p>
+			</li>
+		))}
+	</ol>
+</section>

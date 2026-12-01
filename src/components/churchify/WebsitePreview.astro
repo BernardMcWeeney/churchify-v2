@@ -1,0 +1,20 @@
+---
+import type { MediaValue } from "emdash";
+import { Image } from "emdash/ui";
+import Icon from "./Icon.astro";
+
+interface Props {
+	image: MediaValue;
+	label: string;
+	href?: string;
+	priority?: boolean;
+}
+const { image, label, href, priority = false } = Astro.props;
+---
+<figure class="min-w-0 overflow-hidden rounded-xl border border-rule bg-paper-white website-preview">
+	<figcaption class="flex min-h-11 items-center gap-2.5 border-b border-rule px-3.5 text-sm font-semibold text-copy">
+		<Icon name="window" size={17} />
+		{href ? <a class="min-w-0 wrap-anywhere" href={href}>{label}</a> : <span>{label}</span>}
+	</figcaption>
+	<Image {image} {priority} sizes="(min-width: 1080px) 750px, (min-width: 850px) 54vw, 90vw" />
+</figure>

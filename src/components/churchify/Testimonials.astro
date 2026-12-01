@@ -1,0 +1,128 @@
+---
+import Icon from "./Icon.astro";
+import { testimonials } from "../../utils/churchify-content";
+---
+<section class="frame section testimonial-section" aria-labelledby="testimonials-title">
+	<div class="section-heading">
+		<div><p class="eyebrow">From parish teams</p><h2 id="testimonials-title">Words from the parish.</h2></div>
+	</div>
+	<parish-testimonials role="region" aria-label="Parish testimonials">
+		<div class="testimonial-track" tabindex="0" aria-label="Swipe or use arrow keys to browse">
+			{testimonials.map(({ quote, name, role, image, imageAlt, logo }) => (
+				<figure class="testimonial-slide">
+					<img src={image} alt={imageAlt} width="480" height="360" loading="lazy" decoding="async" />
+					<div class="testimonial-copy">
+						<span class="testimonial-stars" aria-hidden="true">★★★★★</span>
+						<blockquote><p>“{quote}”</p></blockquote>
+						<figcaption class="testimonial-attribution">
+							<img src={logo} alt="" width="62" height="62" loading="lazy" decoding="async" />
+							<div><strong>{name}</strong><span>{role}</span></div>
+						</figcaption>
+					</div>
+				</figure>
+			))}
+		</div>
+		<div class="testimonial-controls" hidden>
+			<button class="testimonial-play" type="button" aria-label="Pause testimonials">Pause</button>
+			<p class="slide-count" aria-live="off" aria-atomic="true">1 / {testimonials.length}</p>
+			<button type="button" data-step="-1" aria-label="Previous testimonial"><Icon name="back" /></button>
+			<button type="button" data-step="1" aria-label="Next testimonial"><Icon name="arrow" /></button>
+		</div>
+	</parish-testimonials>
+</section>
+<script>
+	class ParishTestimonials extends HTMLElement {
+		#cleanup?: () => void;
+
+		connectedCallback() {
+			const track = this.querySelector<HTMLElement>(".testimonial-track");
+			const controls = this.querySelector<HTMLElement>(".testimonial-controls");
+			const play = controls?.querySelector<HTMLButtonElement>(".testimonial-play");
+			const count = this.querySelector<HTMLElement>(".slide-count");
+			const slides = this.querySelectorAll(".testimonial-slide");
+			if (!track || !controls || !play || !count || slides.length < 2) return;
+
+			const motion = matchMedia("(prefers-reduced-motion: reduce)");
+			const listeners = new AbortController();
+			const { signal } = listeners;
+			const progress = () => Math.min(slides.length - 1, Math.round(track.scrollLeft / (track.clientWidth || 1)));
+			let running = !motion.matches;
+			let visible = false;
+			let hovered = false;
+			let timer: ReturnType<typeof setTimeout>;
+			const go = (step: number) => {
+				const next = (progress() + step + slides.length) % slides.length;
+				track.scrollTo({ left: next * track.clientWidth });
+			};
+			const schedule = () => {
+				clearTimeout(timer);
+				if (!running || !visible || hovered || document.hidden) return;
+				timer = setTimeout(() => {
+					go(1);
+					schedule();
+				}, 6000);
+			};
+			const setRunning = (value: boolean) => {
+				running = value;
+				play.textContent = value ? "Pause" : "Play";
+				play.setAttribute("aria-label", value ? "Pause testimonials" : "Play testimonials");
+				count.setAttribute("aria-live", value ? "off" : "polite");
+				schedule();
+			};
+			const observer = new IntersectionObserver(([entry]) => {
+				visible = entry.isIntersecting;
+				schedule();
+			}, { threshold: 0.3 });
+			observer.observe(track);
+			play.addEventListener("click", () => setRunning(!running), { signal });
+			controls.addEventListener("click", (event) => {
+				const button = (event.target as Element).closest<HTMLButtonElement>("[data-step]");
+				if (button) {
+					setRunning(false);
+					go(Number(button.dataset.step));
+				}
+			}, { signal });
+			track.addEventListener("keydown", (event) => {
+				if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+				event.preventDefault();
+				setRunning(false);
+				go(event.key === "ArrowRight" ? 1 : -1);
+			}, { signal });
+			track.addEventListener("scroll", () => {
+				const position = `${progress() + 1} / ${slides.length}`;
+				if (count.textContent !== position) count.textContent = position;
+			}, { passive: true, signal });
+			track.addEventListener("pointerdown", () => setRunning(false), { passive: true, signal });
+			this.addEventListener("focusin", (event) => {
+				// Leave the toggle’s current action available when it receives focus.
+				if (event.target !== play) setRunning(false);
+			}, { signal });
+			this.addEventListener("pointerenter", (event) => {
+				if (event.pointerType === "mouse") {
+					hovered = true;
+					schedule();
+				}
+			}, { signal });
+			this.addEventListener("pointerleave", () => {
+				hovered = false;
+				schedule();
+			}, { signal });
+			document.addEventListener("visibilitychange", schedule, { signal });
+			motion.addEventListener("change", () => {
+				if (motion.matches) setRunning(false);
+			}, { signal });
+			controls.hidden = false;
+			setRunning(running);
+			this.#cleanup = () => {
+				clearTimeout(timer);
+				observer.disconnect();
+				listeners.abort();
+			};
+		}
+
+		disconnectedCallback() {
+			this.#cleanup?.();
+		}
+	}
+	customElements.define("parish-testimonials", ParishTestimonials);
+</script>

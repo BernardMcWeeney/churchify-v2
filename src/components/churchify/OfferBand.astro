@@ -1,0 +1,34 @@
+---
+import { euro, getPricing, type Pricing } from "../../utils/pricing";
+import Icon from "./Icon.astro";
+
+interface Props {
+	pricing?: Pricing;
+}
+let { pricing } = Astro.props;
+if (!pricing) {
+	const result = await getPricing();
+	if (Astro.cache?.enabled) Astro.cache.set(result.cacheHint);
+	pricing = result.pricing;
+}
+---
+<section class="frame section offer-band" aria-labelledby="offer-title">
+	<div class="grid gap-7 md:grid-cols-[1.05fr_1fr] md:items-center xl:gap-14">
+		<div>
+			<p class="offer-kicker">Managed parish website</p>
+			<h2 id="offer-title">What would it cost for our parish?</h2>
+			<p class="offer-intro">Design, setup and training for your parish team. We take care of hosting, updates and support after launch.</p>
+		</div>
+		<div>
+			<dl class="offer-prices grid grid-cols-2 gap-3">
+				<div><dt>One-off setup</dt><dd>{euro.format(pricing.setup)}</dd></div>
+				<div><dt>Annual support</dt><dd>{euro.format(pricing.annual)}</dd></div>
+			</dl>
+			<p class="offer-total">First-year total {euro.format(pricing.setup + pricing.annual)}</p>
+			<div class="button-row">
+				<a class="button button-gold" href="/contact/">Talk about your parish <Icon name="arrow" /></a>
+				<a class="text-link" href="/pricing/">See what’s included <Icon name="arrow" /></a>
+			</div>
+		</div>
+	</div>
+</section>

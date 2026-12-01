@@ -4,7 +4,23 @@ const publicPage = /^\/(?!_emdash(?:\/|$))[^/.]+(?:\/[^/.]+)?$/;
 const collectionSitemap = /^\/sitemap-(pages|parishes|features)(?:-\d+)?\.xml$/;
 
 export const onRequest = defineMiddleware(async ({ url, site, request, redirect }, next) => {
-	const response = await next();
+	if (url.hostname === "www.churchify.ie") {
+		const canonical = new URL(url);
+		canonical.hostname = "churchify.ie";
+		canonical.protocol = "https:";
+		return redirect(canonical.href, 308);
+	}
+
+	let response = await next();
+	if (url.hostname.endsWith(".workers.dev")) {
+		const headers = new Headers(response.headers);
+		headers.set("X-Robots-Tag", "noindex, nofollow");
+		response = new Response(response.body, {
+			status: response.status,
+			statusText: response.statusText,
+			headers,
+		});
+	}
 	if (!response.ok) return response;
 	if (publicPage.test(url.pathname) && ["GET", "HEAD"].includes(request.method)) {
 		return redirect(`${url.pathname}/${url.search}`, 301);

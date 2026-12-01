@@ -5,6 +5,7 @@ interface Props {
 }
 
 const { items, currentPath } = Astro.props;
+const normalized = currentPath?.replace(/\/$/, "");
 ---
 
 <ul>
@@ -14,7 +15,7 @@ const { items, currentPath } = Astro.props;
 				href={url}
 				target={target}
 				rel={target === "_blank" ? "noopener noreferrer" : undefined}
-				aria-current={url === currentPath ? "page" : undefined}
+				aria-current={url.replace(/\/$/, "") === normalized ? "page" : undefined}
 			>
 				{label}
 			</a>

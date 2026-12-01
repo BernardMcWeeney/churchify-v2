@@ -1,0 +1,37 @@
+---
+import { principalFeatures } from "../../utils/churchify-content";
+import { entryPath } from "../../utils/site";
+import Icon from "./Icon.astro";
+
+interface Props {
+	entries: ReadonlyArray<{ id: string; data: { title: string; excerpt?: string } }>;
+	includeRemaining?: boolean;
+}
+const { entries, includeRemaining = false } = Astro.props;
+
+const principal = principalFeatures.flatMap((feature) => {
+	const entry = entries.find(({ id }) => id === feature.slug);
+	return entry ? [{ ...feature, title: includeRemaining ? entry.data.title : feature.title, summary: includeRemaining ? entry.data.excerpt || feature.summary : feature.summary }] : [];
+});
+const remaining = entries.filter(({ id }) => !principalFeatures.some(({ slug }) => slug === id));
+---
+<ul class="feature-grid" role="list">
+	{principal.map(({ slug, icon, title, summary }) => (
+		<li>
+			<a href={entryPath("features", slug)} class="feature-card">
+				<span class="feature-icon"><Icon name={icon} size={23} /></span>
+				<div><h3>{title}</h3><p>{summary}</p></div>
+				<Icon name="arrow" size={19} />
+			</a>
+		</li>
+	))}
+	{includeRemaining && remaining.map(({ id, data }) => (
+		<li>
+			<a href={entryPath("features", id)} class="feature-card">
+				<span class="feature-icon"><Icon name="window" size={23} /></span>
+				<div><h3>{data.title}</h3>{data.excerpt && <p>{data.excerpt}</p>}</div>
+				<Icon name="arrow" size={19} />
+			</a>
+		</li>
+	))}
+</ul>

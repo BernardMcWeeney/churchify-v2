@@ -2,6 +2,7 @@ import cloudflare from "@astrojs/cloudflare";
 import react from "@astrojs/react";
 import { d1, r2 } from "@emdash-cms/cloudflare";
 import { cloudflareEmail } from "@emdash-cms/cloudflare/plugins";
+import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import emdash from "emdash/astro";
 
@@ -10,6 +11,7 @@ export default defineConfig({
 	adapter: cloudflare(),
 	site: "https://churchify.ie",
 	trailingSlash: "ignore",
+	vite: { plugins: [tailwindcss()] },
 	integrations: [
 		react(),
 		emdash({

@@ -2,120 +2,134 @@
 import { decodeSlug, getEditMeta, getEmDashEntry } from "emdash";
 import { Image, PortableText } from "emdash/ui";
 import Churchify from "../layouts/Churchify.astro";
-import ChurchifyBlocks from "../components/ChurchifyBlocks.astro";
-import { contentSeo, defaultEmail } from "../utils/site";
-import { seedText } from "../utils/parish-copy";
+import FeatureCards from "../components/churchify/FeatureCards.astro";
+import WorkCards from "../components/churchify/WorkCards.astro";
+import PricingPlan from "../components/churchify/PricingPlan.astro";
+import ParishSteps from "../components/churchify/ParishSteps.astro";
+import OfferBand from "../components/churchify/OfferBand.astro";
+import WebsitePreview from "../components/churchify/WebsitePreview.astro";
+import Icon from "../components/churchify/Icon.astro";
+import { duleekPhoto, pageCopy, pageText, projectScreenshot } from "../utils/churchify-content";
+import { euro, pricingFrom, pricingService } from "../utils/pricing";
+import { contentSeo, entryPath, listEntries, siteOrigin } from "../utils/site";
 
 const slug = decodeSlug(Astro.params.slug);
 if (!slug || slug.includes(".")) return Astro.rewrite("/404");
+if (slug === "our-work") return Astro.redirect(`/parishes/${Astro.url.search}`, 301);
 const { entry, error, cacheHint } = await getEmDashEntry("pages", slug);
 if (error) throw error;
 if (!entry) return Astro.rewrite("/404");
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
 const { data, edit } = entry;
-const defaultTitles: Record<string, string> = {
-	about: "About Our Managed Parish Website Service",
-	contact: "Start Your Parish Website",
-	features: "Parish Website Features, from Mass Times to Donations",
-	parishes: "Parish Website Showcase",
-	pricing: "Pricing for Managed Parish Websites",
+const known = Object.hasOwn(pageCopy, slug) ? slug as keyof typeof pageCopy : null;
+const isPricing = slug === "pricing";
+const isWork = slug === "parishes";
+const isFeatures = slug === "features";
+const work = isWork ? await listEntries("parishes") : null;
+const features = isFeatures ? await listEntries("features") : null;
+if (Astro.cache?.enabled) {
+	if (work) Astro.cache.set(work.cacheHint);
+	if (features) Astro.cache.set(features.cacheHint);
+}
+const legacy = data as typeof data & {
+	setup_price?: number;
+	annual_price?: number;
 };
-const seo = contentSeo(entry, "pages", defaultTitles[slug]);
-const isContact = slug === "contact";
+const pricing = pricingFrom(legacy);
+const labels: Record<string, string> = { features: "Features", parishes: "Our work", pricing: "Pricing" };
+const searchTitles: Record<string, string> = {
+	features: "Catholic Parish Website Features",
+	parishes: "Irish Parish Websites · Examples and Case Studies",
+	pricing: "Parish Website Pricing in Ireland",
+};
+const title = known ? pageText(known, "title", data.title) : data.title;
+const intro = known ? pageText(known, "excerpt", data.excerpt) : data.excerpt;
+const workLead = work?.entries.find(({ id }) => id === "donore-rossnaree-parish") || work?.entries[0];
+const workLeadScreenshot = workLead && projectScreenshot(workLead.id, workLead.data.screenshot);
+const liturgy = features?.entries.find(({ id }) => id === "daily-liturgical-content");
+const visual = data.image || workLeadScreenshot || liturgy?.data.image || (isPricing ? duleekPhoto : null);
+const seo = contentSeo(entry, "pages", searchTitles[slug], visual);
+const description = seo.description && seo.description !== data.excerpt ? seo.description : intro;
 const showContent = data.content && (data.content.length || getEditMeta(data.content));
-const email = data.email?.trim() || defaultEmail;
-const starterLabels: Record<string, string> = {
-	contact: "Contact",
-	features: "The platform",
-	parishes: "Parish showcase",
-	pricing: "Pricing",
-};
-const title =
-	slug === "contact"
-		? seedText(data.title, "Get in touch", "Talk to us about your parish")
-		: slug === "features"
-			? seedText(data.title, "The complete parish website", "What’s included")
-			: slug === "parishes"
-				? seedText(data.title, "Parish website showcase", "Examples of parish websites")
-				: slug === "pricing"
-					? seedText(data.title, "Simple, transparent pricing", "Parish website prices")
-					: data.title;
-const intro =
-	slug === "pricing"
-		? seedText(
-				data.excerpt,
-				"One clear Churchify package for parishes: €2,000 setup, then €500 per year — fully managed.",
-				"There’s a one-off cost to build your website and a yearly fee for hosting and support.",
-			)
-		: isContact
-			? seedText(
-					data.excerpt,
-					"Ready to bring your parish online? We'd love to hear from you.",
-					"Tell us your parish name and what you need. If you’d prefer a phone call, include your number.",
-				)
-			: data.excerpt;
+const pricingHeading = data.content?.[0]?.children;
+const seededPricingList = isPricing && data.content?.length === 8 &&
+	Array.isArray(pricingHeading) && pricingHeading[0]?.text === "What’s included";
+const jsonLd = isPricing ? { "@context": "https://schema.org", ...pricingService(pricing) }
+	: work ? {
+		"@context": "https://schema.org",
+		"@type": "CollectionPage",
+		name: "Irish parish website case studies",
+		url: `${siteOrigin}/parishes/`,
+		mainEntity: {
+			"@type": "ItemList",
+			itemListElement: work.entries.map(({ id, data }, index) => ({
+				"@type": "ListItem",
+				position: index + 1,
+				name: data.title,
+				url: new URL(entryPath("parishes", id), siteOrigin).href,
+			})),
+		},
+	} : undefined;
 ---
-
 <Churchify
 	title={seo.title}
 	pageTitle={seo.ogTitle}
-	description={seo.description}
+	{description}
 	image={seo.ogImage}
 	canonical={seo.canonical}
 	robots={seo.robots}
+	{jsonLd}
+	pageOffer={isWork || isFeatures}
 	content={{ collection: "pages", id: data.id, slug: entry.id }}
 >
-	<div class="frame page-hero" {...edit}>
-		<div>
-			{data.eyebrow && data.eyebrow !== starterLabels[slug] && (
-				<p class="eyebrow accent-label" {...edit.eyebrow}>
-					{data.eyebrow}
-				</p>
-			)}
+	<header class:list={["frame page-hero", visual && "page-hero-split", known && "overview-hero"]} {...edit}>
+		<div class="min-w-0">
+			{labels[slug] && <p class="eyebrow eyebrow-rule">{labels[slug]}</p>}
 			<h1 {...edit.title}>{title}</h1>
-			{intro && (
-				<p class="lead" {...edit.excerpt}>
-					{intro}
-				</p>
-			)}
-			{isContact && (
-				<div class="contact-actions">
-					<a
-						class="button contact-email"
-						href={`mailto:${encodeURIComponent(email).replace("%40", "@")}?subject=Churchify%20parish%20website%20enquiry`}
-					>
-						Email <span {...edit.email}>{email}</span>
-					</a>
-					<dl class="contact-details">
-						{data.location && (
-							<div>
-								<dt>Based in</dt>
-								<dd {...edit.location}>{data.location}</dd>
-							</div>
-						)}
-						{data.office_hours && (
-							<div>
-								<dt>Office hours</dt>
-								<dd {...edit.office_hours}>{data.office_hours}</dd>
-							</div>
-						)}
-					</dl>
+			{intro && <p class="lead" {...edit.excerpt}>{intro}</p>}
+			{isPricing && <p class="project-price-line">{euro.format(pricing.setup)} setup <span aria-hidden="true">·</span> {euro.format(pricing.annual)} per year</p>}
+			{(isWork || isFeatures) && (
+				<div class="button-row">
+					<a class="button button-gold" href="/pricing/">See pricing <Icon name="arrow" /></a>
+					<a class="text-link" href="/contact/">Talk to us <Icon name="arrow" /></a>
 				</div>
 			)}
 		</div>
-		{data.image && (
-			<figure class="page-hero-image" {...edit.image}>
-				<Image image={data.image} priority />
-			</figure>
+		{visual && (
+			<div class="min-w-0" {...edit.image}>
+				{!data.image && isWork && workLead && workLeadScreenshot ? (
+					<WebsitePreview image={workLeadScreenshot} label={workLead.data.title} href={entryPath("parishes", workLead.id)} priority />
+				) : !data.image && isFeatures && liturgy ? (
+					<WebsitePreview image={visual} label="In practice · Daily liturgical content" href={entryPath("features", liturgy.id)} priority />
+				) : <figure class="page-hero-image"><Image image={visual} priority sizes="(min-width: 850px) 540px, 90vw" /></figure>}
+			</div>
 		)}
-	</div>
-	<div class="page-blocks" {...edit.layout}>
-		<ChurchifyBlocks value={data.layout} />
-	</div>
-	{showContent && (
-		<article class="frame section rich-text" {...edit.content}>
-			<PortableText value={data.content} />
-		</article>
+	</header>
+	{isPricing && (
+		<>
+			<PricingPlan {pricing} />
+			<ParishSteps />
+			<section class="frame section price-proof flex flex-wrap items-center justify-between gap-4">
+				<h2>See what a parish website looks like.</h2>
+				<a class="text-link" href="/parishes/">Explore parish websites <Icon name="arrow" /></a>
+			</section>
+		</>
 	)}
+	{work && (
+		<section class="frame listing" aria-labelledby="work-list-title">
+			<div class="section-heading"><h2 id="work-list-title">Explore the parish websites.</h2></div>
+			{work.entries.length ? <WorkCards entries={work.entries} showDescriptions /> : <p>Parish projects will appear here as they’re published.</p>}
+		</section>
+	)}
+	{features && (
+		<section class="frame listing" aria-labelledby="feature-list-title">
+			<div class="section-heading"><h2 id="feature-list-title">What your parish website can do.</h2></div>
+			{features.entries.length ? <FeatureCards entries={features.entries} includeRemaining /> : <p>Feature guides will appear here as they’re published.</p>}
+		</section>
+	)}
+	{showContent && !seededPricingList && (
+		<article class="frame section prose prose-hang" {...edit.content}><PortableText value={data.content} /></article>
+	)}
+	{(isWork || isFeatures) && <OfferBand />}
 </Churchify>
